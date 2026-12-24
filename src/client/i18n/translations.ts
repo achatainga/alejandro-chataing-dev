@@ -1,335 +1,256 @@
 export type Language = 'en' | 'es'
 
+interface ServiceCopy {
+  badge: string; title: string; rate: string; desc: string
+  f1: string; f2: string; f3: string; cta: string
+}
+
 export interface TranslationDictionary {
   nav: {
-    services: string
-    skills: string
-    videos: string
-    sandboxes: string
-    saas: string
-    blog: string
-    hireMe: string
-    downloadCV: string
-    admin: string
-    languageToggle: string
+    services: string; skills: string; videos: string; sandboxes: string
+    saas: string; blog: string; hireMe: string; downloadCV: string
+    admin: string; languageToggle: string
   }
   hero: {
-    statusBadge: string
-    rateTag: string
-    titleLead: string
-    titleGradient: string
-    titleTail: string
-    bio: string
-    ctaHire: string
-    ctaExploreSkills: string
-    ctaDownloadCV: string
-    experienceYears: string
-    mcpDownloads: string
-    contextReduction: string
+    statusBadge: string; rateTag: string; titleLead: string; titleGradient: string
+    titleTail: string; bio: string; ctaHire: string; ctaExploreSkills: string
+    ctaDownloadCV: string; experienceYears: string; mcpDownloads: string; contextReduction: string
   }
   services: {
-    tag: string
-    title: string
-    subtitle: string
-    hourlyContract: {
-      badge: string
-      title: string
-      rate: string
-      desc: string
-      f1: string
-      f2: string
-      f3: string
-      cta: string
-    }
-    saasAgent: {
-      badge: string
-      title: string
-      rate: string
-      desc: string
-      f1: string
-      f2: string
-      f3: string
-      cta: string
-    }
-    mcpArchitecture: {
-      badge: string
-      title: string
-      rate: string
-      desc: string
-      f1: string
-      f2: string
-      f3: string
-      cta: string
-    }
+    tag: string; title: string; subtitle: string
+    hourlyContract: ServiceCopy; saasAgent: ServiceCopy; mcpArchitecture: ServiceCopy
   }
   skills: {
-    tag: string
-    title: string
-    subtitle: string
-    filterAll: string
-    filterMCP: string
-    filterSRE: string
-    filterCoding: string
-    filterMeta: string
-    installBtn: string
-    copied: string
-    downloadRaw: string
+    tag: string; title: string; subtitle: string; filterAll: string
+    filterMCP: string; filterSRE: string; filterCoding: string; filterMeta: string
+    installBtn: string; copied: string; downloadRaw: string
   }
-  videos: {
-    tag: string
-    title: string
-    subtitle: string
-    filterAll: string
-    watchOnYouTube: string
-    addNewVideo: string
-  }
-  sandboxes: {
-    tag: string
-    title: string
-    subtitle: string
-    astTab: string
-    terminalTab: string
-  }
-  saas: {
-    tag: string
-    title: string
-    subtitle: string
-    priceTag: string
-    interactiveSimulator: string
-  }
-  blog: {
-    tag: string
-    title: string
-    subtitle: string
-    readArticle: string
-  }
-  footer: {
-    role: string
-    summary: string
-    rights: string
-    adminPortal: string
-  }
+  videos: { tag: string; title: string; subtitle: string; filterAll: string; watchOnYouTube: string; addNewVideo: string }
+  sandboxes: { tag: string; title: string; subtitle: string; astTab: string; terminalTab: string }
+  saas: { tag: string; title: string; subtitle: string; priceTag: string; interactiveSimulator: string }
+  blog: { tag: string; title: string; subtitle: string; readArticle: string }
+  footer: { role: string; summary: string; rights: string; adminPortal: string }
 }
 
 export const translations: Record<Language, TranslationDictionary> = {
   en: {
     nav: {
-      services: 'Services',
-      skills: 'Agent Skills & MCP',
-      videos: 'Video Demos',
-      sandboxes: 'Interactive Tools',
-      saas: 'AI SaaS ($100/mo)',
-      blog: 'Technical Blog',
-      hireMe: 'Hire Me',
+      services: 'Work together',
+      skills: 'MCP & skills',
+      videos: 'Demos',
+      sandboxes: 'Sandbox',
+      saas: 'AI assistant demo',
+      blog: 'Notes',
+      hireMe: 'Get in touch',
       downloadCV: 'Download CV',
-      admin: 'Admin Portal',
+      admin: 'Admin',
       languageToggle: 'Español',
     },
     hero: {
-      statusBadge: 'Available for Remote Roles & High-Impact Architecture',
-      rateTag: '$30 — $60+/hr',
-      titleLead: 'Architecting High-Concurrency Systems,',
-      titleGradient: 'Surgical AST',
-      titleTail: '& Autonomous Edge AI',
-      bio: 'Senior Full-Stack Engineer & AI Systems Lead with 10+ years production experience. Author of mcp-code-context (Enterprise Polyglot AST) and creator of 12 published Agent Skills. Specializing in Cloudflare Edge, React 19, Pure PHP 8.3 zero-framework architectures, and turnkey AI agent automations.',
-      ctaHire: 'Hire Me as Tech Lead',
-      ctaExploreSkills: 'Explore Skills Hub',
-      ctaDownloadCV: 'Download Resume (PDF)',
-      experienceYears: '10+ Years Production',
-      mcpDownloads: '8k+ NPM Downloads (12m)',
-      contextReduction: '85% Token Reduction',
+      statusBadge: 'Open to full-time remote engineering roles',
+      rateTag: 'Full-time remote',
+      titleLead: 'Senior full-stack systems,',
+      titleGradient: 'AST tooling',
+      titleTail: '& practical AI automation',
+      bio: 'Senior Full-Stack Engineer and AI Systems Lead with 10+ years shipping production software. Author of mcp-code-context v7.0.1 (8,078 NPM downloads in 12 months) and 12 published agent skills. Focused on APIs, React 19, Node.js, PHP 8.3/Laravel, Gemini integrations, and Cloudflare Workers.',
+      ctaHire: 'Discuss a role',
+      ctaExploreSkills: 'Explore MCP tools',
+      ctaDownloadCV: 'Download resume (PDF)',
+      experienceYears: '10+ years in production',
+      mcpDownloads: '8,078 NPM downloads (12m)',
+      contextReduction: '73%-85% fewer tokens',
     },
     services: {
-      tag: 'Commercial Offerings',
-      title: 'High-Impact Engineering & AI Solutions',
-      subtitle: 'Transparent rate cards, verified production reliability, and zero overhead.',
+      tag: 'Collaboration',
+      title: 'Ways we can work together',
+      subtitle: 'Available for full-time remote roles and focused engagements on automation, APIs, and internal tooling.',
       hourlyContract: {
-        badge: 'Contracting',
-        title: 'Full-Stack & Tech Lead Contracting',
-        rate: '$30 — $60+ / hr',
-        desc: 'Direct Staff / Principal engineering leadership. Scaling complex web architectures, micro-frontends, high-concurrency SQL/D1 databases, and SRE resilience.',
-        f1: 'React 19, TypeScript, Tailwind CSS, Vite & Framer Motion',
-        f2: 'Cloudflare Workers, Hono, D1 SQL & Durable Objects',
-        f3: 'Pure PHP 8.3 Zero-Framework & Laravel Enterprise APIs',
-        cta: 'Contract Alejandro',
+        badge: 'Available',
+        title: 'Full-time remote role',
+        rate: 'Full-time',
+        desc: 'Joining a product or engineering team directly for APIs, automation, Gemini workflows, and full-stack delivery.',
+        f1: 'React 19, TypeScript, Tailwind CSS, and accessible UIs',
+        f2: 'Cloudflare Workers, Hono, D1 SQL, and Durable Objects',
+        f3: 'Pure PHP 8.3, Laravel, and Node.js REST APIs',
+        cta: 'Discuss the role',
       },
       saasAgent: {
-        badge: 'Turnkey SaaS',
-        title: 'Omnichannel AI Agent SaaS',
-        rate: '$100 / mo',
-        desc: 'Fully managed 24/7 AI conversational agent trained on your business documents. Automated lead qualification and scheduling across WhatsApp, Web, Instagram, and Telegram.',
-        f1: 'Real-time WhatsApp Baileys / Evolution API integration',
-        f2: 'Live calendar scheduling & CRM webhook dispatch',
-        f3: 'Multi-lingual intent classification & human handoff',
-        cta: 'Order AI SaaS ($100/mo)',
+        badge: 'Consulting',
+        title: 'Automation & AI assistants',
+        rate: 'Custom scope',
+        desc: 'Conversational assistants and backend automations grounded in your docs, CRM, and operational flows.',
+        f1: 'WhatsApp (Evolution API), web chat, and Telegram',
+        f2: 'Webhooks compatible with n8n, Make, and Zapier',
+        f3: 'Gemini intent routing and clean human handoff',
+        cta: 'Discuss scope',
       },
       mcpArchitecture: {
-        badge: 'AI Systems',
-        title: 'Custom MCP & Agent Engineering',
-        rate: '$3,000 — $12,000+',
-        desc: 'Custom Model Context Protocol (MCP) servers, Tree-sitter WASM parsers, and multi-agent workflows tailored to your proprietary APIs and knowledge base.',
-        f1: 'Custom MCP Server development with Stdio & SSE transports',
-        f2: 'AST-guided context compression & surgical refactoring',
-        f3: 'Adversarial SRE stress-testing & guardrail pipelines',
-        cta: 'Request MCP Architecture',
+        badge: 'Engineering teams',
+        title: 'MCP tooling & code audits',
+        rate: 'Per project',
+        desc: 'Internal Model Context Protocol (MCP) servers, Tree-sitter AST tooling, and reliability reviews for critical repos.',
+        f1: 'Custom MCP servers with Stdio and HTTP/SSE transports',
+        f2: 'AST-guided context compression (73%-85% savings)',
+        f3: 'Security, concurrency, and SQL reviews with evidence',
+        cta: 'Request a review',
       },
     },
     skills: {
-      tag: 'Open-Source & Extensions',
-      title: 'Agent Skills & MCP Download Hub',
-      subtitle: 'Free tools and production agent extensions built to eliminate token waste and AI hallucinations.',
-      filterAll: 'All Tools (13)',
-      filterMCP: 'MCP Servers',
-      filterSRE: 'SRE & Verification',
-      filterCoding: 'Coding Standards',
-      filterMeta: 'Meta-Workflows',
+      tag: 'Open source',
+      title: 'Open-source tools & agent skills',
+      subtitle: 'Free packages built to reduce token waste and keep AI coding assistants accurate.',
+      filterAll: 'All tools (12)',
+      filterMCP: 'MCP servers',
+      filterSRE: 'Security & reliability',
+      filterCoding: 'Code quality',
+      filterMeta: 'Workflows',
       installBtn: 'Copy CLI',
-      copied: 'Copied!',
+      copied: 'Copied',
       downloadRaw: 'Raw SKILL.md',
     },
     videos: {
-      tag: 'Live Demonstrations',
-      title: 'Showcase Videos & System Demos',
-      subtitle: 'Watch deep architectural walkthroughs, live coding sessions, and AI tooling in production.',
-      filterAll: 'All Videos',
+      tag: 'Demos',
+      title: 'System demos & walkthroughs',
+      subtitle: 'Architecture walkthroughs, live builds, and developer tooling running in production.',
+      filterAll: 'All videos',
       watchOnYouTube: 'Watch on YouTube',
-      addNewVideo: 'Add Video (Admin)',
+      addNewVideo: 'Add video',
     },
     sandboxes: {
-      tag: 'Zero-Mockup Engineering',
-      title: 'Interactive Live Sandboxes',
-      subtitle: 'Test our real Tree-sitter AST parser and interactive command-line shell directly in your browser.',
-      astTab: 'Tree-sitter AST Visualizer',
-      terminalTab: 'Vibe Coding Terminal',
+      tag: 'Live sandbox',
+      title: 'Interactive AST & CLI sandbox',
+      subtitle: 'Try the Tree-sitter AST inspector and interactive command shell directly in your browser.',
+      astTab: 'Tree-sitter AST view',
+      terminalTab: 'CLI shell',
     },
     saas: {
-      tag: 'Interactive Demonstration',
-      title: 'Turnkey AI Agent SaaS Simulator ($100/mo)',
-      subtitle: 'Test the customer experience across real-world business scenarios: Real Estate, Dental Clinic, and E-commerce Support.',
-      priceTag: '$100 / month flat',
-      interactiveSimulator: 'Live Smartphone Simulator',
+      tag: 'Interactive demo',
+      title: 'Multi-tenant AI assistant simulator',
+      subtitle: 'Test conversational flows across real estate, clinic scheduling, and e-commerce support.',
+      priceTag: 'Live simulation',
+      interactiveSimulator: 'Phone simulator',
     },
     blog: {
-      tag: 'Headless CMS',
-      title: 'Engineering Deep Dives & Articles',
-      subtitle: 'Technical perspectives on serverless edge computing, AST optimization, and high-concurrency systems.',
-      readArticle: 'Read Full Analysis',
+      tag: 'Engineering notes',
+      title: 'Technical notes & deep dives',
+      subtitle: 'Notes on serverless edge systems, AST indexing, and concurrent backend design.',
+      readArticle: 'Read article',
     },
     footer: {
       role: 'Senior Full-Stack Engineer & AI Systems Lead',
-      summary: 'Building high-concurrency architectures, enterprise MCP servers, and autonomous agent workflows from Caracas, Venezuela for remote teams worldwide.',
+      summary: 'Shipping APIs, automation workflows, MCP servers, and production web apps from Caracas, Venezuela for remote teams worldwide.',
       rights: 'All rights reserved.',
-      adminPortal: 'Admin Portal',
+      adminPortal: 'Admin portal',
     },
   },
   es: {
     nav: {
-      services: 'Servicios',
-      skills: 'Skills de IA y MCP',
-      videos: 'Demos en Video',
-      sandboxes: 'Herramientas Interactivas',
-      saas: 'SaaS de IA ($100/mes)',
-      blog: 'Blog Técnico',
-      hireMe: 'Contrátame',
+      services: 'Colaboración',
+      skills: 'MCP y skills',
+      videos: 'Demos',
+      sandboxes: 'Sandbox',
+      saas: 'Demo asistente IA',
+      blog: 'Notas',
+      hireMe: 'Contacto',
       downloadCV: 'Descargar CV',
-      admin: 'Portal Admin',
+      admin: 'Admin',
       languageToggle: 'English',
     },
     hero: {
-      statusBadge: 'Disponible para Roles Remotos y Arquitectura de Alto Impacto',
-      rateTag: '$30 — $60+/h',
-      titleLead: 'Sistemas de Alta Concurrencia,',
-      titleGradient: 'Cirugía AST',
-      titleTail: '& Agentes de IA en el Edge',
-      bio: 'Senior Full-Stack Engineer y Lead de Sistemas de IA con 10+ años de experiencia en producción. Autor de mcp-code-context (Enterprise Polyglot AST) y creador de 12 Agent Skills publicados. Especialista en Cloudflare Edge, React 19, arquitecturas PHP 8.3 puro zero-framework y agentes de IA llave en mano.',
-      ctaHire: 'Contratar como Tech Lead',
-      ctaExploreSkills: 'Explorar Hub de Skills',
+      statusBadge: 'Disponible para roles remotos de tiempo completo',
+      rateTag: 'Tiempo completo remoto',
+      titleLead: 'Sistemas full-stack,',
+      titleGradient: 'herramientas AST',
+      titleTail: 'y automatización con IA',
+      bio: 'Ingeniero Full-Stack Senior y líder de sistemas de IA con más de 10 años en producción. Autor de mcp-code-context v7.0.1 (8.078 descargas en NPM en 12 meses) y 12 skills publicadas. Enfocado en APIs, React 19, Node.js, PHP 8.3/Laravel, Gemini y Cloudflare Workers.',
+      ctaHire: 'Hablemos sobre el rol',
+      ctaExploreSkills: 'Ver herramientas MCP',
       ctaDownloadCV: 'Descargar CV (PDF)',
-      experienceYears: '10+ Años en Producción',
-      mcpDownloads: '8k+ Descargas NPM (12m)',
-      contextReduction: '85% Ahorro de Tokens',
+      experienceYears: '10+ años en producción',
+      mcpDownloads: '8.078 descargas NPM (12m)',
+      contextReduction: '73%-85% menos tokens',
     },
     services: {
-      tag: 'Servicios Profesionales',
-      title: 'Soluciones de Ingeniería y Sistemas de IA',
-      subtitle: 'Tarifas transparentes, confiabilidad demostrada en producción y cero intermediarios.',
+      tag: 'Colaboración',
+      title: 'Cómo puedo trabajar con tu equipo',
+      subtitle: 'Disponible para roles remotos de tiempo completo y proyectos acotados en automatización, APIs y herramientas internas.',
       hourlyContract: {
-        badge: 'Contratación',
-        title: 'Contratación Full-Stack & Tech Lead',
-        rate: '$30 — $60+ / h',
-        desc: 'Liderazgo técnico Staff / Principal directo. Escalamiento de arquitecturas web complejas, micro-frontends, bases de datos SQL/D1 de alta concurrencia y resiliencia SRE.',
-        f1: 'React 19, TypeScript, Tailwind CSS, Vite & Framer Motion',
-        f2: 'Cloudflare Workers, Hono, D1 SQL & Durable Objects',
-        f3: 'PHP 8.3 Puro Zero-Framework y APIs Laravel Enterprise',
-        cta: 'Contratar a Alejandro',
+        badge: 'Disponible',
+        title: 'Tiempo completo remoto',
+        rate: 'Jornada completa',
+        desc: 'Integración directa en equipos de producto o ingeniería para APIs, automatización, Gemini y entrega full-stack.',
+        f1: 'React 19, TypeScript, Tailwind CSS e interfaces accesibles',
+        f2: 'Cloudflare Workers, Hono, D1 SQL y Durable Objects',
+        f3: 'PHP 8.3 puro, Laravel y APIs REST en Node.js',
+        cta: 'Hablemos sobre el rol',
       },
       saasAgent: {
-        badge: 'SaaS Llave en Mano',
-        title: 'SaaS de Agente de IA Omnicanal',
-        rate: '$100 / mes',
-        desc: 'Agente conversacional 24/7 totalmente configurado y entrenado con los documentos de tu negocio. Calificación automática de leads y agenda por WhatsApp, Web, Instagram y Telegram.',
-        f1: 'Integración en tiempo real con WhatsApp Baileys / Evolution API',
-        f2: 'Agendamiento automático de citas y envío a tu CRM',
-        f3: 'Clasificación multilingüe de intenciones y traspaso a humanos',
-        cta: 'Contratar SaaS ($100/mes)',
+        badge: 'Consultoría',
+        title: 'Automatización y asistentes IA',
+        rate: 'A medida',
+        desc: 'Asistentes conversacionales y automatizaciones conectadas a tu documentación, CRM y procesos operativos.',
+        f1: 'WhatsApp (Evolution API), chat web y Telegram',
+        f2: 'Webhooks compatibles con n8n, Make y Zapier',
+        f3: 'Enrutamiento con Gemini y traspaso a humanos',
+        cta: 'Consultar alcance',
       },
       mcpArchitecture: {
-        badge: 'Sistemas de IA',
-        title: 'Arquitectura MCP y Agentes a Medida',
-        rate: '$3,000 — $12,000+',
-        desc: 'Servidores Model Context Protocol (MCP) personalizados, parsers Tree-sitter WASM y flujos de trabajo multi-agente adaptados a tus APIs propietarias y base de conocimiento.',
-        f1: 'Desarrollo de servidores MCP con transportes Stdio y SSE',
-        f2: 'Compresión de contexto guiada por AST y refactorización quirúrgica',
-        f3: 'Pipelines de auditoría adversarial SRE y guardrails de seguridad',
-        cta: 'Solicitar Arquitectura MCP',
+        badge: 'Equipos técnicos',
+        title: 'Herramientas MCP y auditoría',
+        rate: 'Por proyecto',
+        desc: 'Servidores MCP internos, indexado AST con Tree-sitter y auditorías de fiabilidad para repositorios críticos.',
+        f1: 'Servidores MCP con transportes Stdio y HTTP/SSE',
+        f2: 'Compresión de contexto guiada por AST (73%-85% menos tokens)',
+        f3: 'Auditoría de seguridad, concurrencia y SQL con evidencia',
+        cta: 'Solicitar revisión',
       },
     },
     skills: {
-      tag: 'Código Abierto y Extensiones',
-      title: 'Hub de Descargas de Agent Skills y MCP',
-      subtitle: 'Herramientas gratuitas y extensiones de agentes construidas para erradicar el desperdicio de tokens y alucinaciones.',
-      filterAll: 'Todas las Herramientas (13)',
+      tag: 'Código abierto',
+      title: 'Herramientas y skills abiertas',
+      subtitle: 'Paquetes gratuitos para reducir consumo de tokens y evitar errores en asistentes de código.',
+      filterAll: 'Todas (12)',
       filterMCP: 'Servidores MCP',
-      filterSRE: 'SRE y Verificación',
-      filterCoding: 'Estándares de Código',
-      filterMeta: 'Meta-Flujos de Trabajo',
+      filterSRE: 'Seguridad y fiabilidad',
+      filterCoding: 'Calidad de código',
+      filterMeta: 'Flujos',
       installBtn: 'Copiar CLI',
-      copied: '¡Copiado!',
-      downloadRaw: 'SKILL.md Raw',
+      copied: 'Copiado',
+      downloadRaw: 'SKILL.md raw',
     },
     videos: {
-      tag: 'Demostraciones en Vivo',
-      title: 'Videos y Demos de Arquitectura',
-      subtitle: 'Mira recorridos arquitectónicos a fondo, sesiones de programación en vivo y herramientas de IA operando en producción.',
-      filterAll: 'Todos los Videos',
+      tag: 'Demos',
+      title: 'Demos y recorridos de sistemas',
+      subtitle: 'Recorridos de arquitectura, sesiones en vivo y herramientas operando en producción.',
+      filterAll: 'Todos los videos',
       watchOnYouTube: 'Ver en YouTube',
-      addNewVideo: 'Agregar Video (Admin)',
+      addNewVideo: 'Agregar video',
     },
     sandboxes: {
-      tag: 'Cero Maquetas',
-      title: 'Sandboxes Interactivos en Vivo',
-      subtitle: 'Prueba nuestro parser Tree-sitter AST real y nuestra terminal interactiva de comandos directamente en tu navegador.',
-      astTab: 'Visualizador Tree-sitter AST',
-      terminalTab: 'Terminal Vibe Coding',
+      tag: 'Sandbox en vivo',
+      title: 'Sandbox interactivo AST y CLI',
+      subtitle: 'Prueba el inspector Tree-sitter AST y la terminal de comandos en tu navegador.',
+      astTab: 'Vista Tree-sitter AST',
+      terminalTab: 'Terminal CLI',
     },
     saas: {
-      tag: 'Demostración Interactiva',
-      title: 'Simulador del SaaS de Agente de IA ($100/mes)',
-      subtitle: 'Prueba la experiencia real de atención al cliente en diferentes industrias: Bienes Raíces, Clínica Odontológica y Soporte de E-commerce.',
-      priceTag: '$100 / mes fijo',
-      interactiveSimulator: 'Simulador de Smartphone en Vivo',
+      tag: 'Demo interactiva',
+      title: 'Simulador multi-tenant de asistente IA',
+      subtitle: 'Prueba flujos reales de inmobiliaria, agenda clínica y soporte de e-commerce.',
+      priceTag: 'Simulación en vivo',
+      interactiveSimulator: 'Simulador móvil',
     },
     blog: {
-      tag: 'CMS Serverless',
-      title: 'Artículos y Análisis de Ingeniería',
-      subtitle: 'Perspectivas técnicas sobre cómputo edge serverless, optimización AST y sistemas de alta concurrencia.',
-      readArticle: 'Leer Análisis Completo',
+      tag: 'Notas técnicas',
+      title: 'Artículos y notas de ingeniería',
+      subtitle: 'Apuntes sobre cómputo edge, indexado AST y diseño de APIs concurrentes.',
+      readArticle: 'Leer artículo',
     },
     footer: {
-      role: 'Senior Full-Stack Engineer & AI Systems Lead',
-      summary: 'Construyendo arquitecturas de alta concurrencia, servidores MCP enterprise y agentes autónomos desde Caracas, Venezuela para equipos remotos globales.',
+      role: 'Ingeniero Full-Stack Senior y líder de sistemas de IA',
+      summary: 'Construyendo APIs, automatización, servidores MCP y aplicaciones web desde Caracas, Venezuela para equipos remotos globales.',
       rights: 'Todos los derechos reservados.',
-      adminPortal: 'Portal de Administración',
+      adminPortal: 'Portal admin',
     },
   },
 }

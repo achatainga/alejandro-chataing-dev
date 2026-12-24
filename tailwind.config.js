@@ -7,32 +7,30 @@ export default {
   theme: {
     extend: {
       colors: {
-        cyber: {
-          bg: '#0b0f17',
-          surface: '#111827',
-          card: '#161f30',
-          border: '#1e293b',
-          primary: '#06b6d4',
-          accent: '#8b5cf6',
-          emerald: '#10b981',
-          amber: '#f59e0b',
-          text: '#f8fafc',
-          muted: '#94a3b8',
+        studio: {
+          bg: '#FAFAF9',
+          surface: '#F4F4F2',
+          card: '#FFFFFF',
+          border: '#E5E5E0',
+          borderStrong: '#D1D1C7',
+          ink: '#111827',
+          body: '#334155',
+          muted: '#57534E',
+          accent: '#3730A3',
+          accentHover: '#312E81',
+          accentSoft: '#EEF2FF',
+          accentBorder: '#C7D2FE',
+          ok: '#065F46',
+          okSoft: '#ECFDF5',
+          warn: '#92400E',
+          warnSoft: '#FFFBEB',
+          err: '#991B1B',
+          errSoft: '#FEF2F2',
         },
       },
       fontFamily: {
-        sans: ['Inter', 'system-ui', 'sans-serif'],
-        mono: ['JetBrains Mono', 'Fira Code', 'monospace'],
-      },
-      animation: {
-        'pulse-subtle': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-        'glow': 'glow 2s ease-in-out infinite alternate',
-      },
-      keyframes: {
-        glow: {
-          '0%': { boxShadow: '0 0 15px rgba(6, 182, 212, 0.3)' },
-          '100%': { boxShadow: '0 0 25px rgba(139, 92, 246, 0.5)' },
-        },
+        sans: ['Inter', 'Segoe UI', 'system-ui', 'sans-serif'],
+        mono: ['JetBrains Mono', 'Cascadia Code', 'ui-monospace', 'monospace'],
       },
     },
   },

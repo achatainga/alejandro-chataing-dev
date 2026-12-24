@@ -13,6 +13,8 @@ interface AdminDashboardProps {
   onClose: () => void
 }
 
+const focusRing = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-studio-accent'
+
 export function AdminDashboard({ lang, onClose }: AdminDashboardProps) {
   const isEs = lang === 'es'
   const [secret, setSecret] = useState(() => localStorage.getItem('alejandro_admin_secret') || '')
@@ -43,22 +45,19 @@ export function AdminDashboard({ lang, onClose }: AdminDashboardProps) {
         fetch('/api/videos'),
         fetch('/api/videos/socials'),
       ])
-
       if (metricsRes.status === 401 || leadsRes.status === 401) {
-        throw new Error('Invalid secret passkey')
+        throw new Error(isEs ? 'Passkey inválida' : 'Invalid secret passkey')
       }
-
-      const metricsData: any = await metricsRes.json()
-      const leadsData: any = await leadsRes.json()
-      const videosData: any = await videosRes.json()
-      const socialsData: any = await socialsRes.json()
-
+      const [metricsData, leadsData, videosData, socialsData] = await Promise.all([
+        metricsRes.json() as Promise<{ success?: boolean; metrics?: { leadsCount: number; downloadsCount: number; sessionsCount: number } }>,
+        leadsRes.json() as Promise<{ success?: boolean; leads?: LeadEntityDTO[] }>,
+        videosRes.json() as Promise<{ success?: boolean; videos?: VideoItem[] }>,
+        socialsRes.json() as Promise<{ success?: boolean; links?: Array<{ platform: string; url: string }> }>,
+      ])
       if (metricsData.success && leadsData.success) {
-        setMetrics(metricsData.metrics)
+        setMetrics(metricsData.metrics || null)
         setLeads(leadsData.leads || [])
-        if (videosData.success && Array.isArray(videosData.videos)) {
-          setVideos(videosData.videos)
-        }
+        if (videosData.success && Array.isArray(videosData.videos)) setVideos(videosData.videos)
         if (socialsData.success && Array.isArray(socialsData.links)) {
           const map: Record<string, string> = {}
           for (const s of socialsData.links) map[s.platform] = s.url
@@ -67,17 +66,20 @@ export function AdminDashboard({ lang, onClose }: AdminDashboardProps) {
         setIsAuthenticated(true)
         localStorage.setItem('alejandro_admin_secret', token)
       }
-    } catch (err: any) {
-      setError(err?.message || 'Authentication failed')
+    } catch (err) {
+      setError(err instanceof Error ? err.message : (isEs ? 'Error de autenticación' : 'Authentication failed'))
       setIsAuthenticated(false)
     } finally {
       setLoading(false)
     }
   }
 
+  useEffect(() => { if (secret) fetchDashboardData(secret) }, [])
   useEffect(() => {
-    if (secret) fetchDashboardData(secret)
-  }, [])
+    const onKeyDown = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose() }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [onClose])
 
   const handleLogin = (e: React.FormEvent) => {
     e.preventDefault()
@@ -90,45 +92,35 @@ export function AdminDashboard({ lang, onClose }: AdminDashboardProps) {
     setTimeout(() => setSuccessMsg(null), 3000)
   }
 
+  const tabs = [
+    { id: 'leads' as const, label: isEs ? 'Leads y métricas' : 'Leads & metrics', Icon: Users },
+    { id: 'videos' as const, label: isEs ? 'Videos y YouTube' : 'Videos & YouTube', Icon: VideoIcon },
+    { id: 'socials' as const, label: isEs ? 'Redes sociales' : 'Social networks', Icon: Share2 },
+    { id: 'blog' as const, label: isEs ? 'Edge Blog CMS' : 'Edge Blog CMS', Icon: BookOpen },
+  ]
+
   if (!isAuthenticated) {
     return (
-      <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md">
-        <div className="w-full max-w-md bg-cyber-bg border border-cyber-border rounded-2xl p-6 sm:p-8 shadow-2xl relative">
+      <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-studio-ink/40 backdrop-blur-[2px]" onClick={onClose}>
+        <div role="dialog" aria-modal="true" aria-labelledby="admin-login-title" className="w-full max-w-md bg-studio-card border border-studio-borderStrong rounded-2xl p-6 sm:p-8 relative" onClick={(e) => e.stopPropagation()}>
           <div className="flex items-center gap-3 mb-6">
-            <div className="p-3 rounded-xl bg-cyber-primary/10 border border-cyber-primary/20 text-cyber-primary">
-              <Key size={24} />
-            </div>
+            <div className="p-3 rounded-xl bg-studio-accentSoft border border-studio-accentBorder text-studio-accent"><Key size={22} /></div>
             <div>
-              <h2 className="text-xl font-bold text-white">{isEs ? 'Portal de Administración' : 'Admin Portal'}</h2>
-              <p className="text-xs text-cyber-muted">{isEs ? 'Ingresa tu passkey para acceder' : 'Enter passkey to manage platform'}</p>
+              <h2 id="admin-login-title" className="text-xl font-bold text-studio-ink">{isEs ? 'Portal de administración' : 'Admin portal'}</h2>
+              <p className="text-xs text-studio-muted">{isEs ? 'Ingresa tu passkey para acceder' : 'Enter passkey to manage platform'}</p>
             </div>
           </div>
-          {error && <div className="p-3 mb-4 rounded-xl bg-red-500/10 border border-red-500/20 text-red-400 text-xs">{error}</div>}
+          {error && <div id="admin-login-error" role="alert" className="p-3 mb-4 rounded-xl bg-studio-errSoft border border-studio-border text-studio-err text-xs font-medium">{error}</div>}
           <form onSubmit={handleLogin} className="space-y-4">
             <div>
-              <label className="block text-xs font-semibold text-cyber-muted mb-1.5">{isEs ? 'Passkey del Servidor' : 'Server Passkey'}</label>
-              <input
-                type="password"
-                value={secret}
-                onChange={(e) => setSecret(e.target.value)}
-                placeholder="chataing-admin-..."
-                className="w-full px-4 py-2.5 rounded-xl bg-cyber-card border border-cyber-border text-white text-sm focus:border-cyber-primary outline-none"
-                required
-              />
+              <label htmlFor="admin-passkey" className="block text-xs font-semibold text-studio-ink mb-1.5">{isEs ? 'Passkey del servidor' : 'Server passkey'}</label>
+              <input id="admin-passkey" type="password" value={secret} onChange={(e) => setSecret(e.target.value)} aria-invalid={Boolean(error)} aria-describedby={error ? 'admin-login-error' : undefined} placeholder="chataing-admin-..." className={`w-full px-4 py-2.5 rounded-xl bg-studio-bg border border-studio-borderStrong text-studio-ink text-sm focus:outline-none ${focusRing}`} required />
             </div>
             <div className="flex items-center gap-2 pt-2">
-              <button
-                type="submit"
-                disabled={loading}
-                className="flex-1 py-2.5 rounded-xl bg-cyber-primary text-cyber-bg font-bold text-sm hover:bg-cyan-300 transition-colors"
-              >
-                {loading ? (isEs ? 'Verificando...' : 'Verifying...') : isEs ? 'Ingresar al Dashboard' : 'Authenticate'}
+              <button type="submit" disabled={loading} className={`flex-1 py-2.5 rounded-xl bg-studio-accent text-white font-semibold text-sm hover:opacity-95 transition-opacity disabled:opacity-60 focus-visible:ring-offset-2 ${focusRing}`}>
+                {loading ? (isEs ? 'Verificando...' : 'Verifying...') : isEs ? 'Ingresar' : 'Authenticate'}
               </button>
-              <button
-                type="button"
-                onClick={onClose}
-                className="px-4 py-2.5 rounded-xl bg-cyber-card border border-cyber-border text-cyber-muted hover:text-white text-sm transition-colors"
-              >
+              <button type="button" onClick={onClose} className={`px-4 py-2.5 rounded-xl bg-studio-surface border border-studio-borderStrong text-studio-body hover:text-studio-ink text-sm font-medium transition-colors ${focusRing}`}>
                 {isEs ? 'Cancelar' : 'Cancel'}
               </button>
             </div>
@@ -139,121 +131,70 @@ export function AdminDashboard({ lang, onClose }: AdminDashboardProps) {
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-6 bg-black/90 backdrop-blur-lg">
-      <div className="w-full max-w-5xl max-h-[92vh] bg-cyber-bg border border-cyber-border rounded-2xl p-6 sm:p-8 overflow-y-auto shadow-2xl relative text-cyber-text">
-        {/* Header */}
-        <div className="flex flex-wrap items-center justify-between pb-4 mb-6 border-b border-cyber-border gap-4">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-6 bg-studio-ink/40 backdrop-blur-[2px]" onClick={onClose}>
+      <div role="dialog" aria-modal="true" aria-labelledby="admin-console-title" className="w-full max-w-5xl max-h-[92vh] bg-studio-card border border-studio-borderStrong rounded-2xl p-6 sm:p-8 overflow-y-auto relative text-studio-body" onClick={(e) => e.stopPropagation()}>
+        <div className="flex flex-wrap items-center justify-between pb-4 mb-6 border-b border-studio-border gap-4">
           <div className="flex items-center gap-3">
-            <button
-              type="button"
-              onClick={onClose}
-              className="p-2 rounded-xl bg-cyber-card border border-cyber-border text-cyber-muted hover:text-white transition-colors"
-            >
+            <button type="button" onClick={onClose} className={`p-2 rounded-xl bg-studio-surface border border-studio-border text-studio-body hover:text-studio-ink transition-colors ${focusRing}`} aria-label={isEs ? 'Volver al portafolio' : 'Back to portfolio'}>
               <ArrowLeft size={18} />
             </button>
             <div>
-              <h2 className="text-xl font-bold text-white flex items-center gap-2">
-                <Shield size={20} className="text-cyber-primary" />
-                <span>Alejandro Console v2.0</span>
+              <h2 id="admin-console-title" className="text-xl font-bold text-studio-ink flex items-center gap-2">
+                <Shield size={20} className="text-studio-accent" />
+                <span>Alejandro Console</span>
               </h2>
-              <p className="text-xs text-cyber-muted">Cloudflare Edge & D1 Admin</p>
+              <p className="text-xs text-studio-muted">Cloudflare Edge & D1 Admin</p>
             </div>
           </div>
           <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={() => fetchDashboardData(secret)}
-              className="p-2 rounded-xl bg-cyber-card border border-cyber-border text-cyber-muted hover:text-cyber-primary transition-colors"
-              title="Refresh Data"
-            >
+            <button type="button" onClick={() => fetchDashboardData(secret)} className={`p-2 rounded-xl bg-studio-surface border border-studio-border text-studio-body hover:text-studio-accent transition-colors ${focusRing}`} aria-label={isEs ? 'Actualizar datos' : 'Refresh data'}>
               <RefreshCw size={16} className={loading ? 'animate-spin' : ''} />
             </button>
-            <button
-              type="button"
-              onClick={() => {
-                localStorage.removeItem('alejandro_admin_secret')
-                setIsAuthenticated(false)
-              }}
-              className="px-3 py-1.5 rounded-lg bg-red-500/10 border border-red-500/30 text-red-400 text-xs font-semibold hover:bg-red-500/20"
-            >
-              {isEs ? 'Cerrar Sesión' : 'Logout'}
+            <button type="button" onClick={() => { localStorage.removeItem('alejandro_admin_secret'); setIsAuthenticated(false) }} className={`px-3.5 py-2 rounded-lg bg-studio-errSoft border border-studio-border text-studio-err text-xs font-semibold hover:opacity-90 ${focusRing}`}>
+              {isEs ? 'Cerrar sesión' : 'Logout'}
             </button>
           </div>
         </div>
 
         {successMsg && (
-          <div className="p-3 mb-4 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs flex items-center gap-2">
+          <div role="status" className="p-3 mb-4 rounded-xl bg-studio-okSoft border border-studio-border text-studio-ok text-xs font-medium flex items-center gap-2">
             <CheckCircle2 size={16} />
             <span>{successMsg}</span>
           </div>
         )}
 
-        {/* Navigation Tabs */}
-        <div className="flex gap-2 border-b border-cyber-border mb-6">
-          <button
-            type="button"
-            onClick={() => setActiveTab('leads')}
-            className={`px-4 py-2 text-xs font-semibold rounded-t-lg transition-colors border-b-2 -mb-px flex items-center gap-2 ${
-              activeTab === 'leads' ? 'border-cyber-primary text-cyber-primary bg-cyber-card' : 'border-transparent text-cyber-muted hover:text-white'
-            }`}
-          >
-            <Users size={14} />
-            <span>{isEs ? 'Leads y Métricas' : 'Leads & Metrics'}</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => setActiveTab('videos')}
-            className={`px-4 py-2 text-xs font-semibold rounded-t-lg transition-colors border-b-2 -mb-px flex items-center gap-2 ${
-              activeTab === 'videos' ? 'border-cyber-primary text-cyber-primary bg-cyber-card' : 'border-transparent text-cyber-muted hover:text-white'
-            }`}
-          >
-            <VideoIcon size={14} />
-            <span>{isEs ? 'Videos y YouTube' : 'Videos & YouTube'}</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => setActiveTab('socials')}
-            className={`px-4 py-2 text-xs font-semibold rounded-t-lg transition-colors border-b-2 -mb-px flex items-center gap-2 ${
-              activeTab === 'socials' ? 'border-cyber-primary text-cyber-primary bg-cyber-card' : 'border-transparent text-cyber-muted hover:text-white'
-            }`}
-          >
-            <Share2 size={14} />
-            <span>{isEs ? 'Redes Sociales' : 'Social Networks'}</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => setActiveTab('blog')}
-            className={`px-4 py-2 text-xs font-semibold rounded-t-lg transition-colors border-b-2 -mb-px flex items-center gap-2 ${
-              activeTab === 'blog' ? 'border-cyber-primary text-cyber-primary bg-cyber-card' : 'border-transparent text-cyber-muted hover:text-white'
-            }`}
-          >
-            <BookOpen size={14} />
-            <span>{isEs ? 'Edge Blog CMS' : 'Edge Blog CMS'}</span>
-          </button>
+        <div role="tablist" aria-label={isEs ? 'Secciones de administración' : 'Admin sections'} className="inline-flex flex-wrap gap-1 p-1 rounded-xl bg-studio-surface border border-studio-border mb-6">
+          {tabs.map(({ id, label, Icon }) => (
+            <button
+              key={id}
+              type="button"
+              role="tab"
+              aria-selected={activeTab === id}
+              onClick={() => setActiveTab(id)}
+              className={`px-3.5 py-2 text-xs font-semibold rounded-lg transition-colors flex items-center gap-2 ${focusRing} ${
+                activeTab === id ? 'bg-studio-accent text-white' : 'text-studio-body hover:text-studio-ink hover:bg-studio-card'
+              }`}
+            >
+              <Icon size={14} />
+              <span>{label}</span>
+            </button>
+          ))}
         </div>
 
-        {activeTab === 'leads' && <AdminLeadsTab metrics={metrics} leads={leads} isEs={isEs} />}
-        {activeTab === 'videos' && (
-          <AdminVideosTab
-            videos={videos}
-            secret={secret}
-            isEs={isEs}
-            onVideoAdded={(v) => {
-              setVideos((prev) => [v, ...prev])
-              handleSuccess(isEs ? 'Video agregado exitosamente' : 'Video published successfully')
-            }}
-            onVideoDeleted={(id) => {
-              setVideos((prev) => prev.filter((v) => v.id !== id))
-              handleSuccess(isEs ? 'Video eliminado' : 'Video removed')
-            }}
-          />
-        )}
-        {activeTab === 'socials' && (
-          <AdminSocialsTab socials={socials} secret={secret} isEs={isEs} onSuccess={handleSuccess} />
-        )}
-        {activeTab === 'blog' && (
-          <AdminBlogTab secret={secret} isEs={isEs} onSuccess={handleSuccess} />
-        )}
+        <div className="rounded-xl bg-studio-surface border border-studio-border p-4 sm:p-5">
+          {activeTab === 'leads' && <AdminLeadsTab metrics={metrics} leads={leads} isEs={isEs} />}
+          {activeTab === 'videos' && (
+            <AdminVideosTab
+              videos={videos}
+              secret={secret}
+              isEs={isEs}
+              onVideoAdded={(v) => { setVideos((prev) => [v, ...prev]); handleSuccess(isEs ? 'Video agregado exitosamente' : 'Video published successfully') }}
+              onVideoDeleted={(id) => { setVideos((prev) => prev.filter((v) => v.id !== id)); handleSuccess(isEs ? 'Video eliminado' : 'Video removed') }}
+            />
+          )}
+          {activeTab === 'socials' && <AdminSocialsTab socials={socials} secret={secret} isEs={isEs} onSuccess={handleSuccess} />}
+          {activeTab === 'blog' && <AdminBlogTab secret={secret} isEs={isEs} onSuccess={handleSuccess} />}
+        </div>
       </div>
     </div>
   )

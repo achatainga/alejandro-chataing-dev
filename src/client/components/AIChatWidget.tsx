@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Send, Bot, ChevronDown, RefreshCw, Sparkles, MessageCircle, ShieldAlert } from 'lucide-react'
+import { Send, Bot, ChevronDown, RefreshCw, MessageCircle, ShieldAlert, Loader2, Mail } from 'lucide-react'
 import type { Language } from '../types/client.types'
 import { useAIChat } from '../hooks/useAIChat'
 
@@ -9,6 +9,9 @@ interface AIChatWidgetProps {
   visitorHash: string
   onOpenHireModal: () => void
 }
+
+const focusRing =
+  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-studio-accent focus-visible:ring-offset-1 focus-visible:ring-offset-studio-card'
 
 export function AIChatWidget({ lang, visitorHash, onOpenHireModal }: AIChatWidgetProps) {
   const isEs = lang === 'es'
@@ -22,6 +25,7 @@ export function AIChatWidget({ lang, visitorHash, onOpenHireModal }: AIChatWidge
   )
 
   const messagesEndRef = useRef<HTMLDivElement>(null)
+  const toggleButtonRef = useRef<HTMLButtonElement>(null)
 
   useEffect(() => {
     if (isOpen) {
@@ -29,16 +33,28 @@ export function AIChatWidget({ lang, visitorHash, onOpenHireModal }: AIChatWidge
     }
   }, [messages, isOpen])
 
+  useEffect(() => {
+    if (!isOpen) return
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setIsOpen(false)
+        toggleButtonRef.current?.focus()
+      }
+    }
+    window.addEventListener('keydown', handleKeyDown)
+    return () => window.removeEventListener('keydown', handleKeyDown)
+  }, [isOpen])
+
   const quickQuestions = isEs
     ? [
-        '¿Cuáles son las tarifas y disponibilidad de Alejandro?',
-        '¿Cómo funciona mcp-code-context y por qué ahorra 85% de tokens?',
-        '¿En qué consiste el SaaS de Agente de IA por $100/mes?',
+        '¿Cuál es la disponibilidad y stack principal de Alejandro?',
+        '¿Cómo funciona mcp-code-context y su ahorro de tokens?',
+        '¿Cómo diseña automatizaciones con webhooks y Gemini?',
       ]
     : [
-        "What are Alejandro's rates and contract availability?",
-        'How does mcp-code-context save up to 85% context tokens?',
-        'How does the $100/mo omnichannel AI Agent SaaS work?',
+        "What is Alejandro's availability and core stack?",
+        'How does mcp-code-context cut context token usage?',
+        'How does he design webhook and Gemini automations?',
       ]
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -51,57 +67,63 @@ export function AIChatWidget({ lang, visitorHash, onOpenHireModal }: AIChatWidge
   const isLocked = sessionLimitReached || remainingMessages <= 0
 
   return (
-    <div className="fixed bottom-5 right-5 z-40 font-sans">
+    <div className="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-40 font-sans">
       <AnimatePresence>
         {isOpen && (
           <motion.div
-            initial={{ opacity: 0, scale: 0.9, y: 20 }}
+            role="dialog"
+            aria-modal="false"
+            aria-label={isEs ? 'Asistente de IA de Alejandro' : "Alejandro's AI Assistant"}
+            initial={{ opacity: 0, scale: 0.96, y: 12 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.9, y: 20 }}
-            className="w-[92vw] sm:w-96 h-[520px] bg-cyber-surface border border-cyber-border rounded-2xl shadow-2xl flex flex-col overflow-hidden mb-3"
+            exit={{ opacity: 0, scale: 0.96, y: 12 }}
+            transition={{ duration: 0.18 }}
+            className="w-[92vw] sm:w-96 h-[500px] max-h-[75vh] bg-studio-card border border-studio-border rounded-2xl shadow-xl flex flex-col overflow-hidden mb-3"
           >
-            {/* Header */}
-            <div className="bg-cyber-card px-4 py-3 border-b border-cyber-border flex items-center justify-between">
-              <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-full bg-cyber-primary/20 text-cyber-primary flex items-center justify-center font-bold text-xs border border-cyber-primary/30">
-                  <Bot size={16} />
+            <div className="bg-studio-surface px-4 py-3 border-b border-studio-border flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2.5 min-w-0">
+                <div className="w-8 h-8 rounded-full bg-studio-accentSoft text-studio-accent border border-studio-accentBorder flex items-center justify-center shrink-0">
+                  <Bot size={16} aria-hidden="true" />
                 </div>
-                <div>
-                  <div className="text-xs font-bold text-white flex items-center gap-1.5">
-                    <span>Alejandro AI Agent</span>
-                    <span className="w-1.5 h-1.5 rounded-full bg-cyber-emerald" />
+                <div className="min-w-0">
+                  <div className="text-xs font-semibold text-studio-ink truncate">
+                    {isEs ? 'Asistente de IA' : 'AI Assistant'}
                   </div>
-                  <div className="text-[10px] text-cyber-muted font-mono flex items-center gap-1.5">
-                    <span>Edge AI</span>
-                    <span>•</span>
-                    <span className={remainingMessages <= 3 ? 'text-amber-400 font-bold' : 'text-cyber-muted'}>
-                      {remainingMessages}/15 {isEs ? 'mensajes' : 'msgs left'}
+                  <div className="text-[11px] text-studio-muted font-mono tabular-nums">
+                    <span>Edge AI, </span>
+                    <span className={remainingMessages <= 3 ? 'text-studio-warn font-semibold' : 'text-studio-muted'}>
+                      {remainingMessages}/15 {isEs ? 'restantes' : 'left'}
                     </span>
                   </div>
                 </div>
               </div>
 
-              <div className="flex items-center gap-1">
+              <div className="flex items-center gap-1 shrink-0">
                 <button
                   type="button"
                   onClick={clearChat}
-                  title={isEs ? 'Reiniciar sesión' : 'Reset chat'}
-                  className="p-1.5 rounded-lg text-cyber-muted hover:text-white transition-colors"
+                  aria-label={isEs ? 'Reiniciar conversación' : 'Reset chat'}
+                  title={isEs ? 'Reiniciar conversación' : 'Reset chat'}
+                  className={`p-1.5 rounded-lg text-studio-muted hover:text-studio-ink hover:bg-studio-card transition-colors ${focusRing}`}
                 >
-                  <RefreshCw size={13} />
+                  <RefreshCw size={14} aria-hidden="true" />
                 </button>
                 <button
                   type="button"
-                  onClick={() => setIsOpen(false)}
-                  className="p-1.5 rounded-lg text-cyber-muted hover:text-white transition-colors"
+                  onClick={() => {
+                    setIsOpen(false)
+                    toggleButtonRef.current?.focus()
+                  }}
+                  aria-label={isEs ? 'Cerrar asistente' : 'Close assistant'}
+                  title={isEs ? 'Cerrar' : 'Close'}
+                  className={`p-1.5 rounded-lg text-studio-muted hover:text-studio-ink hover:bg-studio-card transition-colors ${focusRing}`}
                 >
-                  <ChevronDown size={16} />
+                  <ChevronDown size={16} aria-hidden="true" />
                 </button>
               </div>
             </div>
 
-            {/* Messages Body */}
-            <div className="flex-1 p-4 overflow-y-auto space-y-3 text-xs">
+            <div className="flex-1 p-4 overflow-y-auto space-y-3 text-xs bg-studio-card">
               {messages.map((m) => (
                 <div
                   key={m.id}
@@ -110,8 +132,8 @@ export function AIChatWidget({ lang, visitorHash, onOpenHireModal }: AIChatWidge
                   <div
                     className={`max-w-[85%] rounded-2xl px-3.5 py-2.5 leading-relaxed ${
                       m.role === 'user'
-                        ? 'bg-cyber-primary text-cyber-bg font-medium rounded-tr-none shadow-sm'
-                        : 'bg-cyber-card text-cyber-text rounded-tl-none border border-cyber-border'
+                        ? 'bg-studio-accent text-white font-medium rounded-tr-sm'
+                        : 'bg-studio-surface text-studio-body rounded-tl-sm border border-studio-border'
                     }`}
                   >
                     {m.content}
@@ -121,16 +143,19 @@ export function AIChatWidget({ lang, visitorHash, onOpenHireModal }: AIChatWidge
 
               {isLoading && (
                 <div className="flex justify-start">
-                  <div className="bg-cyber-card text-cyber-muted rounded-2xl rounded-tl-none px-3.5 py-2 border border-cyber-border text-[11px] flex items-center gap-1.5">
-                    <span className="w-1.5 h-1.5 rounded-full bg-cyber-primary animate-ping" />
+                  <div className="bg-studio-surface text-studio-muted rounded-2xl rounded-tl-sm px-3.5 py-2 border border-studio-border text-[11px] inline-flex items-center gap-2">
+                    <Loader2 size={13} className="animate-spin text-studio-accent" aria-hidden="true" />
                     <span>{isEs ? 'Procesando en Edge...' : 'Processing on Edge...'}</span>
                   </div>
                 </div>
               )}
 
               {error && (
-                <div className="p-2.5 rounded-lg bg-red-500/10 border border-red-500/20 text-red-400 text-[11px] flex items-start gap-1.5">
-                  <ShieldAlert size={14} className="shrink-0 mt-0.5" />
+                <div
+                  role="alert"
+                  className="p-2.5 rounded-lg bg-studio-errSoft border border-studio-err/20 text-studio-err text-[11px] flex items-start gap-1.5"
+                >
+                  <ShieldAlert size={14} className="shrink-0 mt-0.5" aria-hidden="true" />
                   <span>{error}</span>
                 </div>
               )}
@@ -138,56 +163,53 @@ export function AIChatWidget({ lang, visitorHash, onOpenHireModal }: AIChatWidge
               <div ref={messagesEndRef} />
             </div>
 
-            {/* Quick Questions */}
             {messages.length <= 2 && !isLocked && (
-              <div className="px-3 py-2 bg-cyber-bg/50 border-t border-cyber-border/60 flex flex-col gap-1">
-                <span className="text-[10px] text-cyber-muted font-mono uppercase tracking-wider">
-                  {isEs ? 'Preguntas rápidas:' : 'Suggested questions:'}
+              <div className="px-3.5 py-2.5 bg-studio-surface/70 border-t border-studio-border flex flex-col gap-1">
+                <span className="text-[10px] text-studio-muted font-mono uppercase tracking-wider">
+                  {isEs ? 'Preguntas frecuentes' : 'Suggested questions'}
                 </span>
-                {quickQuestions.map((q, i) => (
+                {quickQuestions.map((q) => (
                   <button
-                    key={i}
+                    key={q}
                     type="button"
                     onClick={() => sendMessage(q)}
-                    className="text-left text-[11px] text-cyber-primary hover:text-cyan-300 truncate transition-colors py-0.5"
+                    className={`text-left text-[11px] text-studio-accent hover:text-studio-accentHover truncate transition-colors py-0.5 rounded ${focusRing}`}
                   >
-                    • {q}
+                    {q}
                   </button>
                 ))}
               </div>
             )}
 
-            {/* Session Limit Banner or Input Form */}
             {isLocked ? (
-              <div className="p-3.5 bg-cyber-card border-t border-cyber-border text-center space-y-2">
-                <p className="text-[11px] text-cyber-muted">
+              <div className="p-3.5 bg-studio-surface border-t border-studio-border text-center space-y-2">
+                <p className="text-[11px] text-studio-muted">
                   {isEs
-                    ? '🔒 Límite de demostración completado. Conecta directamente con Alejandro:'
-                    : '🔒 Demonstration quota reached. Connect directly with Alejandro:'}
+                    ? 'Límite de demostración completado. Conecta directamente con Alejandro:'
+                    : 'Demo limit reached. Connect directly with Alejandro:'}
                 </p>
                 <div className="flex flex-col gap-2">
                   <a
                     href="https://wa.me/584241668876?text=Hola%20Alejandro,%20estoy%20en%20tu%20web%20y%20quiero%20conversar%20sobre%20un%20proyecto"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full py-2 px-3 rounded-xl bg-emerald-500 text-white font-bold text-xs flex items-center justify-center gap-2 shadow-md hover:bg-emerald-400 transition-colors"
+                    className={`w-full py-2 px-3 rounded-lg bg-studio-ok text-white font-medium text-xs inline-flex items-center justify-center gap-2 hover:opacity-95 transition-opacity ${focusRing}`}
                   >
-                    <MessageCircle size={14} />
-                    <span>WhatsApp Directo (+58 424-1668876)</span>
+                    <MessageCircle size={14} aria-hidden="true" />
+                    <span>WhatsApp (+58 424-166.88.76)</span>
                   </a>
                   <button
                     type="button"
                     onClick={onOpenHireModal}
-                    className="w-full py-2 px-3 rounded-xl bg-gradient-to-r from-cyber-primary to-cyan-400 text-cyber-bg font-bold text-xs flex items-center justify-center gap-2 shadow-md hover:opacity-95 transition-all"
+                    className={`w-full py-2 px-3 rounded-lg bg-studio-accent text-white font-medium text-xs inline-flex items-center justify-center gap-2 hover:bg-studio-accentHover transition-colors ${focusRing}`}
                   >
-                    <Sparkles size={14} />
-                    <span>{isEs ? 'Abrir Formulario de Contratación' : 'Open Hiring Form'}</span>
+                    <Mail size={14} aria-hidden="true" />
+                    <span>{isEs ? 'Abrir formulario de contacto' : 'Open contact form'}</span>
                   </button>
                 </div>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="p-3 bg-cyber-card border-t border-cyber-border">
-                {/* Honeypot trap hidden from users */}
+              <form onSubmit={handleSubmit} className="p-3 bg-studio-surface border-t border-studio-border">
                 <input
                   type="text"
                   name="_hp"
@@ -203,19 +225,21 @@ export function AIChatWidget({ lang, visitorHash, onOpenHireModal }: AIChatWidge
                     value={inputText}
                     maxLength={450}
                     onChange={(e) => setInputText(e.target.value)}
-                    placeholder={isEs ? 'Pregunta sobre Alejandro o cotiza...' : 'Ask about Alejandro or his rates...'}
-                    className="flex-1 bg-cyber-bg border border-cyber-border rounded-xl px-3 py-2 text-xs text-cyber-text focus:outline-none focus:border-cyber-primary"
+                    aria-label={isEs ? 'Escribe tu pregunta' : 'Type your question'}
+                    placeholder={isEs ? 'Pregunta sobre experiencia o proyectos...' : 'Ask about experience or projects...'}
+                    className="flex-1 bg-studio-card border border-studio-borderStrong rounded-xl px-3 py-2 text-xs text-studio-ink placeholder:text-studio-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-studio-accent focus-visible:border-studio-accent"
                   />
                   <button
                     type="submit"
                     disabled={isLoading || !inputText.trim()}
-                    className="p-2 rounded-xl bg-cyber-primary text-cyber-bg disabled:opacity-50 hover:bg-cyan-300 transition-colors shrink-0"
+                    aria-label={isEs ? 'Enviar mensaje' : 'Send message'}
+                    className={`p-2 rounded-xl bg-studio-accent text-white disabled:opacity-50 hover:bg-studio-accentHover transition-colors shrink-0 ${focusRing}`}
                   >
-                    <Send size={14} />
+                    <Send size={14} aria-hidden="true" />
                   </button>
                 </div>
                 {inputText.length > 350 && (
-                  <div className="text-[10px] text-right text-cyber-muted mt-1 font-mono">
+                  <div className="text-[10px] text-right text-studio-muted mt-1 font-mono tabular-nums">
                     {inputText.length}/450
                   </div>
                 )}
@@ -225,21 +249,20 @@ export function AIChatWidget({ lang, visitorHash, onOpenHireModal }: AIChatWidge
         )}
       </AnimatePresence>
 
-      {/* Floating Toggle Pill */}
       {!isOpen && (
         <motion.button
-          initial={{ scale: 0.9, opacity: 0 }}
+          ref={toggleButtonRef}
+          initial={{ scale: 0.94, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
-          whileHover={{ scale: 1.05 }}
-          whileTap={{ scale: 0.95 }}
+          whileHover={{ scale: 1.03 }}
+          whileTap={{ scale: 0.97 }}
           type="button"
           onClick={() => setIsOpen(true)}
-          aria-label={isEs ? 'Hablar con Asistente IA' : 'Chat with AI Agent'}
-          className="flex items-center gap-2.5 p-3.5 sm:px-4 sm:py-3 rounded-full bg-gradient-to-r from-cyber-primary to-cyan-400 text-cyber-bg font-bold text-xs shadow-xl shadow-cyber-primary/30"
+          aria-label={isEs ? 'Abrir asistente de IA' : 'Open AI assistant'}
+          className={`flex items-center justify-center gap-2 w-11 h-11 sm:w-auto sm:h-auto sm:px-4 sm:py-2.5 rounded-full bg-studio-accent text-white font-medium text-xs shadow-lg hover:bg-studio-accentHover transition-colors ${focusRing}`}
         >
-          <Bot size={18} />
-          <span className="hidden sm:inline">{isEs ? 'Hablar con Asistente IA' : 'Chat with AI Agent'}</span>
-          <span className="hidden sm:inline-block w-2 h-2 rounded-full bg-cyber-bg animate-pulse" />
+          <Bot size={18} aria-hidden="true" />
+          <span className="hidden sm:inline">{isEs ? 'Asistente IA' : 'AI Assistant'}</span>
         </motion.button>
       )}
     </div>

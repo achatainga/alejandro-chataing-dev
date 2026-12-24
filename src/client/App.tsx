@@ -1,13 +1,13 @@
 import { useState, useEffect } from 'react'
 import { Navbar } from './components/Navbar'
 import { Hero } from './components/Hero'
-import { ServicesCards } from './components/ServicesCards'
-import { SkillsMarketplace } from './components/SkillsMarketplace'
-import { VideoShowcase } from './components/VideoShowcase'
-import { SaaSDemoSection } from './components/SaaSDemoSection'
 import { ProjectsShowcase } from './components/ProjectsShowcase'
-import { ExperienceSection } from './components/ExperienceSection'
 import { InteractiveSandboxes } from './components/InteractiveSandboxes'
+import { ExperienceSection } from './components/ExperienceSection'
+import { SkillsMarketplace } from './components/SkillsMarketplace'
+import { ServicesCards } from './components/ServicesCards'
+import { SaaSDemoSection } from './components/SaaSDemoSection'
+import { VideoShowcase } from './components/VideoShowcase'
 import { BlogSection } from './components/BlogSection'
 import { AIChatWidget } from './components/AIChatWidget'
 import { HireMeModal } from './components/HireMeModal'
@@ -22,7 +22,6 @@ export function App() {
   const { lang, toggleLang } = useLang()
   const { visitorHash, trackEvent } = useTelemetry()
 
-  // Modals state
   const [hireModalOpen, setHireModalOpen] = useState(false)
   const [hireModalInterest, setHireModalInterest] = useState<string | undefined>(undefined)
   const [hireModalBudget, setHireModalBudget] = useState<string | undefined>(undefined)
@@ -30,7 +29,6 @@ export function App() {
   const [cvModalOpen, setCvModalOpen] = useState(false)
   const [adminOpen, setAdminOpen] = useState(false)
 
-  // Detect URL parameter or hash for direct admin access
   useEffect(() => {
     if (window.location.hash === '#admin' || window.location.search.includes('admin=true')) {
       setAdminOpen(true)
@@ -45,8 +43,7 @@ export function App() {
   }
 
   return (
-    <div className="min-h-screen bg-cyber-bg text-cyber-text relative font-sans selection:bg-cyber-primary/30 selection:text-cyber-primary">
-      {/* Top Navbar */}
+    <div className="min-h-screen bg-studio-bg text-studio-ink relative font-sans selection:bg-studio-accentSoft selection:text-studio-ink">
       <Navbar
         lang={lang}
         onToggleLang={toggleLang}
@@ -55,8 +52,7 @@ export function App() {
         onOpenAdmin={() => setAdminOpen(true)}
       />
 
-      {/* Main Content */}
-      <main className="space-y-4">
+      <main>
         <Hero
           lang={lang}
           onOpenHireModal={handleOpenHireModal}
@@ -64,23 +60,21 @@ export function App() {
           onOpenAdmin={() => setAdminOpen(true)}
         />
         <ProjectsShowcase lang={lang} />
+        <InteractiveSandboxes lang={lang} onOpenHireModal={() => handleOpenHireModal()} />
         <ExperienceSection lang={lang} />
         <SkillsMarketplace lang={lang} />
         <ServicesCards lang={lang} onOpenHireModal={handleOpenHireModal} />
-        <VideoShowcase lang={lang} onOpenAdmin={() => setAdminOpen(true)} />
         <SaaSDemoSection lang={lang} onOpenHireModal={handleOpenHireModal} />
-        <InteractiveSandboxes lang={lang} onOpenHireModal={() => handleOpenHireModal()} />
+        <VideoShowcase lang={lang} onOpenAdmin={() => setAdminOpen(true)} />
         <BlogSection lang={lang} />
       </main>
 
-      {/* Floating AI Chat Assistant */}
       <AIChatWidget
         lang={lang}
         visitorHash={visitorHash}
         onOpenHireModal={() => handleOpenHireModal('chat_inquiry')}
       />
 
-      {/* Hire / Consultation Modal */}
       <HireMeModal
         isOpen={hireModalOpen}
         onClose={() => setHireModalOpen(false)}
@@ -89,17 +83,14 @@ export function App() {
         initialBudget={hireModalBudget}
       />
 
-      {/* Full Curriculum / ATS CV Modal */}
       <CVModal
         isOpen={cvModalOpen}
         onClose={() => setCvModalOpen(false)}
         lang={lang}
       />
 
-      {/* Permanent Printable Vector CV (Visible strictly on window.print()) */}
       <PrintCV lang={lang} />
 
-      {/* Private Admin & Telemetry Dashboard */}
       {adminOpen && (
         <AdminDashboard
           lang={lang}
@@ -107,7 +98,6 @@ export function App() {
         />
       )}
 
-      {/* Footer */}
       <Footer
         lang={lang}
         onOpenAdmin={() => setAdminOpen(true)}

@@ -1,5 +1,4 @@
-import { motion } from 'framer-motion'
-import { CheckCircle2, ArrowRight, Sparkles, Clock, Bot, Cpu } from 'lucide-react'
+import { CheckCircle2, ArrowRight, Briefcase, Bot, Cpu } from 'lucide-react'
 import type { Language } from '../types/client.types'
 import { SERVICES_DATA_EN, SERVICES_DATA_ES } from '../data/services.data'
 
@@ -14,108 +13,95 @@ export function ServicesCards({ lang, onOpenHireModal }: ServicesCardsProps) {
 
   const getServiceIcon = (id: string) => {
     switch (id) {
-      case 'hourly-contracting':
-        return <Clock className="w-6 h-6 text-cyber-primary" />
+      case 'full-time-remote':
+        return <Briefcase className="w-5 h-5 text-studio-accent" aria-hidden="true" />
       case 'ai-saas-agent':
-        return <Bot className="w-6 h-6 text-cyber-emerald" />
-      case 'custom-mcp-architecture':
-        return <Cpu className="w-6 h-6 text-cyber-accent" />
+        return <Bot className="w-5 h-5 text-studio-ok" aria-hidden="true" />
       default:
-        return <Sparkles className="w-6 h-6 text-cyber-primary" />
+        return <Cpu className="w-5 h-5 text-studio-accent" aria-hidden="true" />
     }
   }
 
   return (
-    <section id="services" className="py-20 relative">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6">
-        {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyber-primary/10 border border-cyber-primary/20 text-cyber-primary text-xs font-mono uppercase tracking-wider mb-4">
-            {isEs ? 'Modelos de Colaboración' : 'Commercial Offerings'}
-          </div>
-          <h2 className="text-3xl sm:text-4xl font-bold text-white tracking-tight mb-4">
-            {isEs ? 'Servicios de Alto Impacto para Tu Empresa' : 'High-Impact Engineering for Your Company'}
+    <section id="services" className="py-16 sm:py-24 border-t border-studio-border scroll-mt-20">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6">
+        <div className="max-w-2xl mb-12">
+          <h2 className="text-3xl sm:text-4xl font-semibold text-studio-ink tracking-tight mb-3">
+            {isEs ? 'Cómo puedo trabajar con tu equipo' : 'Ways we can work together'}
           </h2>
-          <p className="text-cyber-muted text-sm sm:text-base">
+          <p className="text-sm sm:text-base text-studio-body leading-relaxed">
             {isEs
-              ? 'Ya sea que necesites capacidad senior de desarrollo por horas, un bot de IA llave en mano para tu negocio, o arquitectura MCP a medida.'
-              : 'Whether you require senior contracting velocity, a turnkey $100/mo AI business agent, or custom enterprise MCP architecture.'}
+              ? 'Abierto a roles remotos de tiempo completo y colaboraciones acotadas en automatización, APIs y herramientas internas para desarrollo.'
+              : 'Available for full-time remote engineering roles as well as scoped engagements around automation, APIs, and internal developer tooling.'}
           </p>
         </div>
 
-        {/* Pricing Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {services.map((service, index) => {
-            const isFeatured = service.id === 'ai-saas-agent'
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+          {services.map((service) => {
+            const isPrimary = service.id === 'full-time-remote'
 
             return (
-              <motion.div
+              <article
                 key={service.id}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-                className={`relative rounded-2xl flex flex-col justify-between transition-all duration-300 p-7 ${
-                  isFeatured
-                    ? 'bg-gradient-to-b from-cyber-surface via-cyber-card to-cyber-surface border-2 border-cyber-primary/50 shadow-xl shadow-cyber-primary/10 -translate-y-2'
-                    : 'bg-cyber-card border border-cyber-border hover:border-cyber-primary/30'
+                className={`rounded-xl bg-studio-card border p-6 sm:p-7 flex flex-col justify-between transition-colors ${
+                  isPrimary
+                    ? 'border-studio-accentBorder hover:border-studio-accent'
+                    : 'border-studio-border hover:border-studio-borderStrong'
                 }`}
               >
-                {/* Top Badge */}
-                <div className="flex items-center justify-between mb-4">
-                  <div className="p-2.5 rounded-xl bg-cyber-bg border border-cyber-border">
-                    {getServiceIcon(service.id)}
-                  </div>
-                  <span
-                    className={`px-2.5 py-1 rounded-full text-[11px] font-semibold tracking-wide ${
-                      isFeatured
-                        ? 'bg-cyber-primary text-cyber-bg'
-                        : 'bg-cyber-surface text-cyber-muted border border-cyber-border'
-                    }`}
-                  >
-                    {service.badge}
-                  </span>
-                </div>
-
-                {/* Title & Price */}
                 <div>
-                  <h3 className="text-xl font-bold text-white mb-1">{service.title}</h3>
-                  <p className="text-xs text-cyber-muted mb-4">{service.subtitle}</p>
+                  <div className="flex items-center justify-between gap-3 mb-5">
+                    <div className="p-2.5 rounded-lg bg-studio-surface border border-studio-border">
+                      {getServiceIcon(service.id)}
+                    </div>
+                    <span
+                      className={`px-2.5 py-1 rounded-full text-xs font-medium ${
+                        isPrimary
+                          ? 'bg-studio-okSoft text-studio-ok'
+                          : 'bg-studio-surface text-studio-muted border border-studio-border'
+                      }`}
+                    >
+                      {service.badge}
+                    </span>
+                  </div>
 
-                  <div className="flex items-baseline gap-1 mb-6 pb-6 border-b border-cyber-border/70">
-                    <span className="font-mono text-3xl font-extrabold text-white">{service.price}</span>
+                  <h3 className="text-lg font-semibold text-studio-ink mb-1">{service.title}</h3>
+                  <p className="text-xs text-studio-muted mb-5">{service.subtitle}</p>
+
+                  <div className="pb-5 mb-5 border-b border-studio-border">
+                    <span className="text-2xl font-semibold text-studio-ink tracking-tight">
+                      {service.price}
+                    </span>
                     {service.period && (
-                      <span className="text-xs font-mono text-cyber-muted">{service.period}</span>
+                      <span className="text-xs text-studio-muted ml-1.5">{service.period}</span>
                     )}
                   </div>
 
-                  <p className="text-xs text-cyber-muted leading-relaxed mb-6">{service.description}</p>
+                  <p className="text-sm text-studio-body leading-relaxed mb-5">{service.description}</p>
 
-                  {/* Highlights checklist */}
-                  <ul className="space-y-2.5 mb-8">
+                  <ul className="space-y-2.5 mb-7">
                     {service.highlights.map((h, i) => (
-                      <li key={i} className="flex items-start gap-2 text-xs text-cyber-text">
-                        <CheckCircle2 size={14} className="text-cyber-emerald shrink-0 mt-0.5" />
+                      <li key={i} className="flex items-start gap-2 text-xs sm:text-sm text-studio-body">
+                        <CheckCircle2 size={15} className="text-studio-ok shrink-0 mt-0.5" aria-hidden="true" />
                         <span>{h}</span>
                       </li>
                     ))}
                   </ul>
                 </div>
 
-                {/* CTA Button */}
                 <button
                   type="button"
                   onClick={() => onOpenHireModal(service.serviceInterest, service.price)}
-                  className={`w-full py-3 px-4 rounded-xl font-bold text-xs flex items-center justify-center gap-2 transition-all transform hover:-translate-y-0.5 ${
-                    isFeatured
-                      ? 'bg-cyber-primary text-cyber-bg shadow-md shadow-cyber-primary/30 hover:bg-cyan-300'
-                      : 'bg-cyber-surface text-cyber-text hover:bg-cyber-primary hover:text-cyber-bg border border-cyber-border'
+                  className={`w-full py-2.5 px-4 rounded-lg font-medium text-sm flex items-center justify-center gap-2 transition-colors ${
+                    isPrimary
+                      ? 'bg-studio-accent text-white hover:opacity-90'
+                      : 'bg-studio-surface text-studio-ink border border-studio-border hover:border-studio-borderStrong'
                   }`}
                 >
                   <span>{service.ctaText}</span>
-                  <ArrowRight size={14} />
+                  <ArrowRight size={15} aria-hidden="true" />
                 </button>
-              </motion.div>
+              </article>
             )
           })}
         </div>

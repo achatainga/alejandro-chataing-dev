@@ -27,19 +27,21 @@ export function AdminSocialsTab({ socials, secret, isEs, onSuccess }: AdminSocia
 
   return (
     <div className="space-y-4">
-      <div className="text-xs text-cyber-muted mb-2">
+      <div className="text-xs text-studio-muted mb-2">
         {isEs
           ? 'Conecta tus perfiles de redes sociales y canales de difusión:'
           : 'Configure your connected social platforms and distribution channels:'}
       </div>
       {Object.entries(socials).map(([platform, url]) => (
-        <div key={platform} className="p-3 rounded-xl bg-cyber-card border border-cyber-border flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <span className="font-mono text-xs uppercase font-bold text-cyber-primary w-28">{platform}</span>
+        <div key={platform} className="p-3 rounded-xl bg-studio-card border border-studio-border flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <label htmlFor={`social-${platform}`} className="font-mono text-xs uppercase font-bold text-studio-accent w-28 shrink-0">
+            {platform}
+          </label>
           <input
             type="text"
             defaultValue={url}
             id={`social-${platform}`}
-            className="flex-1 px-3 py-1.5 rounded-lg bg-cyber-surface border border-cyber-border text-xs text-white"
+            className="flex-1 px-3 py-1.5 rounded-lg bg-studio-bg border border-studio-borderStrong text-xs text-studio-ink focus:border-studio-accent outline-none"
           />
           <button
             type="button"
@@ -47,7 +49,7 @@ export function AdminSocialsTab({ socials, secret, isEs, onSuccess }: AdminSocia
               const input = document.getElementById(`social-${platform}`) as HTMLInputElement
               if (input) handleSaveSocial(platform, input.value, platform.toUpperCase())
             }}
-            className="px-3 py-1.5 rounded-lg bg-cyber-surface border border-cyber-border hover:border-cyber-primary text-xs font-semibold text-cyber-text transition-colors"
+            className="px-3 py-1.5 rounded-lg bg-studio-surface border border-studio-border hover:border-studio-accent hover:text-studio-accent text-xs font-semibold text-studio-ink transition-colors"
           >
             {isEs ? 'Guardar' : 'Save'}
           </button>

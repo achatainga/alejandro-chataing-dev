@@ -1,6 +1,5 @@
 import { useState } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
-import { Smartphone, CheckCheck, Send, Bot, Shield, Zap } from 'lucide-react'
+import { CheckCheck, GitBranch, KeyRound, MessageSquare, ShieldCheck, Smartphone, ArrowRight } from 'lucide-react'
 import type { Language } from '../types/client.types'
 
 interface SaaSDemoProps {
@@ -10,190 +9,180 @@ interface SaaSDemoProps {
 
 export function SaaSDemoSection({ lang, onOpenHireModal }: SaaSDemoProps) {
   const isEs = lang === 'es'
+  const [activeScenario, setActiveScenario] = useState(0)
 
-  const demoScenarios = [
+  const scenarios = [
     {
-      q: isEs ? '¿Tienen disponibilidad mañana para una consulta?' : 'Do you have availability tomorrow for a consultation?',
+      label: isEs ? 'Cualificación y agenda' : 'Qualification & booking',
+      q: isEs
+        ? '¿Tienen espacio mañana por la mañana para revisar mi proyecto?'
+        : 'Do you have a slot tomorrow morning to review my project?',
       a: isEs
-        ? '¡Por supuesto! Tenemos dos turnos disponibles mañana: 10:30 AM y 3:00 PM. ¿Cuál se adapta mejor a tu agenda? Por favor indícame tu nombre y número de teléfono para confirmarla de inmediato.'
-        : 'Absolutely! We have two slots available tomorrow: 10:30 AM and 3:00 PM. Which one works best for your schedule? Please provide your name and phone number to lock it in.',
+        ? 'Sí, hay disponibilidad a las 10:30 y 15:00. ¿Qué franja prefieres y cuál es tu correo para enviar la confirmación?'
+        : 'Yes, slots are open at 10:30 and 15:00. Which one works best and what email should receive the confirmation?',
+      trace: 'webhook -> redis-lua-lock -> gemini-pool -> calendar-slot',
     },
     {
-      q: isEs ? '¿Cuánto cuesta el servicio y qué incluye?' : 'How much does the service cost and what is included?',
+      label: isEs ? 'Failover y anti-bucle' : 'Failover & anti-loop',
+      q: isEs
+        ? '¿Qué pasa si llegan 5 mensajes seguidos o cae una clave de IA?'
+        : 'What happens on 5 rapid messages or an API key outage?',
       a: isEs
-        ? 'Nuestro paquete estándar es de $100/mes e incluye bot multicanal (WhatsApp + Web), integración con tu catálogo/servicios, captura automática de leads y notificaciones instantáneas a tu equipo.'
-        : 'Our standard plan is $100/month and includes omnichannel deployment (WhatsApp + Web), custom catalog training, automated appointment booking, and real-time alerts to your team.',
+        ? 'Redis Lua agrupa el turno evitando respuestas duplicadas y el pool rota automáticamente a la siguiente clave Gemini disponible sin perder contexto.'
+        : 'Redis Lua locks the turn to prevent duplicate replies while the pool rotates to the next healthy Gemini key without dropping context.',
+      trace: 'debounce(lua) -> key-pool-failover -> single-reply',
     },
     {
-      q: isEs ? 'Necesito hablar con un asesor humano por favor.' : 'I need to speak with a human advisor please.',
+      label: isEs ? 'Escalado a humano' : 'Human escalation',
+      q: isEs
+        ? 'Necesito hablar con un ingeniero directamente sobre arquitectura.'
+        : 'I need to speak directly with an engineer about architecture.',
       a: isEs
-        ? '¡Entendido! He pausado la automatización y notificado a Alejandro Chataing vía WhatsApp. En breves minutos un especialista se comunicará contigo directamente por este medio.'
-        : 'Understood! I have paused automated replies and dispatched an alert to Alejandro Chataing. A human specialist will follow up with you on this thread in just a few minutes.',
+        ? 'Listo: pausé la respuesta automática, envié el resumen vía webhook compatible con n8n/Make/Zapier y notifiqué al equipo.'
+        : 'Done: automated replies are paused, a summary payload was dispatched to n8n/Make/Zapier, and the team was notified.',
+      trace: 'intent:handoff -> pause-bot -> webhook(n8n/make/zapier)',
     },
   ]
 
-  const [activeScenario, setActiveScenario] = useState(0)
+  const current = scenarios[activeScenario]
 
   return (
-    <section id="saas" className="py-20 relative">
+    <section id="saas" className="py-20 sm:py-24 bg-studio-bg">
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          {/* Left Column: Value Pitch */}
-          <div className="lg:col-span-6">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyber-emerald/10 border border-cyber-emerald/20 text-cyber-emerald text-xs font-mono uppercase tracking-wider mb-4">
-              <Zap size={13} />
-              <span>{isEs ? 'SaaS Llave en Mano — $100/mes' : 'Turnkey AI SaaS — $100/mo'}</span>
+          <div className="lg:col-span-6 space-y-7">
+            <div>
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-studio-accentSoft border border-studio-accentBorder text-studio-accent text-xs font-mono mb-4">
+                <MessageSquare size={13} />
+                <span>{isEs ? 'SinVisto y Edge AI Orchestrator' : 'SinVisto & Edge AI Orchestrator'}</span>
+              </div>
+
+              <h2 className="text-3xl sm:text-4xl font-bold text-studio-ink tracking-tight mb-4">
+                {isEs
+                  ? 'Arquitectura de agentes conversacionales para producción'
+                  : 'Production conversational agent architecture'}
+              </h2>
+
+              <p className="text-sm sm:text-base text-studio-body leading-relaxed">
+                {isEs
+                  ? 'Diseño e implemento orquestadores omnicanal sobre WhatsApp, Web e Instagram. Priorizan fiabilidad operativa: control de concurrencia, rotación de proveedores de IA y escalado limpio a humanos.'
+                  : 'I design and operate omnichannel orchestrators across WhatsApp, Web, and Instagram. Built for operational reliability: concurrency control, AI provider failover, and clean human handoff.'}
+              </p>
             </div>
 
-            <h2 className="text-3xl sm:text-4xl font-bold text-white tracking-tight mb-6">
-              {isEs
-                ? 'Automatiza las Ventas y Soporte de Tu Empresa con Agentes de IA'
-                : 'Automate Your Company Sales & Support with Edge AI Agents'}
-            </h2>
-
-            <p className="text-cyber-muted text-sm sm:text-base leading-relaxed mb-8">
-              {isEs
-                ? 'Configuramos y desplegamos un agente de IA en la nube de Cloudflare para tu negocio en menos de 48 horas. Atiende a tus clientes en WhatsApp, Chat Web e Instagram, califica clientes potenciales y agenda citas automáticamente mientras duermes.'
-                : 'We configure and deploy a dedicated Cloudflare Edge AI Agent for your business in under 48 hours. It handles inquiries on WhatsApp, Web, and Instagram, qualifies prospects, and books meetings while you sleep.'}
-            </p>
-
-            {/* Feature Highlights */}
-            <div className="space-y-4 mb-8">
-              <div className="flex items-start gap-3">
-                <div className="p-2 rounded-lg bg-cyber-card border border-cyber-border text-cyber-emerald shrink-0">
-                  <Smartphone size={16} />
-                </div>
-                <div>
-                  <h4 className="text-sm font-semibold text-white">
-                    {isEs ? 'Integración Oficial con WhatsApp' : 'Direct WhatsApp & Web Integration'}
-                  </h4>
-                  <p className="text-xs text-cyber-muted">
-                    {isEs ? 'Conecta tu número actual sin perder chats ni historial.' : 'Connect your existing business number without losing chat history.'}
-                  </p>
-                </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="rounded-xl bg-studio-card border border-studio-border p-4 space-y-1.5">
+                <Smartphone size={16} className="text-studio-accent" />
+                <h3 className="text-sm font-semibold text-studio-ink">
+                  {isEs ? 'WhatsApp, Web e Instagram' : 'WhatsApp, Web & Instagram'}
+                </h3>
+                <p className="text-xs text-studio-muted leading-relaxed">
+                  {isEs ? 'Entrada unificada con historial persistente y multi-tenant.' : 'Unified ingestion with persistent history and multi-tenant isolation.'}
+                </p>
               </div>
 
-              <div className="flex items-start gap-3">
-                <div className="p-2 rounded-lg bg-cyber-card border border-cyber-border text-cyber-primary shrink-0">
-                  <Bot size={16} />
-                </div>
-                <div>
-                  <h4 className="text-sm font-semibold text-white">
-                    {isEs ? 'Entrenamiento con Tu Información' : 'Trained on Your Proprietary Docs'}
-                  </h4>
-                  <p className="text-xs text-cyber-muted">
-                    {isEs ? 'Aprende tus precios, catálogo, políticas y disponibilidad en tiempo real.' : 'Learns your prices, service catalog, policies, and calendar availability.'}
-                  </p>
-                </div>
+              <div className="rounded-xl bg-studio-card border border-studio-border p-4 space-y-1.5">
+                <KeyRound size={16} className="text-studio-accent" />
+                <h3 className="text-sm font-semibold text-studio-ink">
+                  {isEs ? 'Pool de claves Gemini' : 'Gemini key pool'}
+                </h3>
+                <p className="text-xs text-studio-muted leading-relaxed">
+                  {isEs ? 'Rotación y respaldo ante límites de cuota o latencia elevada.' : 'Automatic rotation and fallback on rate limits or latency spikes.'}
+                </p>
               </div>
 
-              <div className="flex items-start gap-3">
-                <div className="p-2 rounded-lg bg-cyber-card border border-cyber-border text-cyber-accent shrink-0">
-                  <Shield size={16} />
-                </div>
-                <div>
-                  <h4 className="text-sm font-semibold text-white">
-                    {isEs ? 'Detección de Leads de Alto Valor' : 'High-Value Lead Escalation'}
-                  </h4>
-                  <p className="text-xs text-cyber-muted">
-                    {isEs ? 'Te envía un WhatsApp instantáneo cuando un cliente está listo para comprar.' : 'Dispatches instant WhatsApp alerts when a qualified buyer arrives.'}
-                  </p>
-                </div>
+              <div className="rounded-xl bg-studio-card border border-studio-border p-4 space-y-1.5">
+                <ShieldCheck size={16} className="text-studio-accent" />
+                <h3 className="text-sm font-semibold text-studio-ink">
+                  {isEs ? 'Redis Lua anti-bucle' : 'Redis Lua anti-loop'}
+                </h3>
+                <p className="text-xs text-studio-muted leading-relaxed">
+                  {isEs ? 'Bloqueos atómicos por conversación para evitar respuestas duplicadas.' : 'Atomic per-thread locks preventing duplicate or looping replies.'}
+                </p>
+              </div>
+
+              <div className="rounded-xl bg-studio-card border border-studio-border p-4 space-y-1.5">
+                <GitBranch size={16} className="text-studio-accent" />
+                <h3 className="text-sm font-semibold text-studio-ink">
+                  {isEs ? 'Escalado y webhooks' : 'Handoff & webhooks'}
+                </h3>
+                <p className="text-xs text-studio-muted leading-relaxed">
+                  {isEs ? 'Despacho JSON compatible con n8n, Make y Zapier hacia tu equipo.' : 'JSON webhook dispatch compatible with n8n, Make, and Zapier.'}
+                </p>
               </div>
             </div>
 
             <button
               type="button"
-              onClick={() => onOpenHireModal('ai_saas', '$100/mo')}
-              className="px-6 py-3.5 rounded-xl bg-cyber-emerald text-cyber-bg font-bold text-xs shadow-lg shadow-cyber-emerald/25 hover:bg-emerald-300 transition-all transform hover:-translate-y-0.5"
+              onClick={() => onOpenHireModal('ai_saas', isEs ? 'Arquitectura o retainer a medida' : 'Custom architecture or retainer')}
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-studio-accent text-white text-sm font-semibold hover:opacity-95 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-studio-accent focus-visible:ring-offset-2"
             >
-              {isEs ? 'Suscribirme por $100/mes' : 'Deploy My Business Agent ($100/mo)'}
+              <span>{isEs ? 'Evaluar arquitectura para tu equipo' : 'Discuss architecture for your team'}</span>
+              <ArrowRight size={15} />
             </button>
           </div>
 
-          {/* Right Column: Live Phone Mockup Demo */}
           <div className="lg:col-span-6 flex justify-center">
-            <div className="w-full max-w-sm rounded-[32px] p-3 bg-gradient-to-b from-cyber-border to-cyber-surface border-4 border-cyber-border shadow-2xl relative">
-              {/* Phone screen */}
-              <div className="rounded-[24px] bg-[#0d141f] border border-cyber-border/70 overflow-hidden flex flex-col h-[480px]">
-                {/* Header */}
-                <div className="bg-[#17202e] px-4 py-3 flex items-center gap-3 border-b border-cyber-border/70">
-                  <div className="w-8 h-8 rounded-full bg-cyber-emerald/20 text-cyber-emerald flex items-center justify-center font-bold text-xs">
-                    🤖
+            <div className="w-full max-w-md rounded-2xl bg-studio-card border border-studio-borderStrong overflow-hidden">
+              <div className="bg-studio-surface px-4 py-3 flex items-center justify-between border-b border-studio-border">
+                <div className="flex items-center gap-3">
+                  <div className="w-9 h-9 rounded-full bg-studio-accentSoft border border-studio-accentBorder text-studio-accent flex items-center justify-center">
+                    <MessageSquare size={17} />
                   </div>
-                  <div className="flex-1">
-                    <div className="text-xs font-bold text-white">AI Business Agent</div>
-                    <div className="text-[10px] text-cyber-emerald flex items-center gap-1">
-                      <span className="w-1.5 h-1.5 rounded-full bg-cyber-emerald" />
-                      <span>Online • Cloudflare Edge</span>
+                  <div>
+                    <div className="text-xs font-bold text-studio-ink">SinVisto Orchestrator</div>
+                    <div className="text-[11px] text-studio-ok flex items-center gap-1.5 font-mono">
+                      <span className="w-1.5 h-1.5 rounded-full bg-studio-ok" />
+                      <span>{isEs ? 'Simulación de ruteo' : 'Routing simulation'}</span>
                     </div>
                   </div>
                 </div>
+                <span className="text-[10px] font-mono text-studio-muted px-2 py-0.5 rounded bg-studio-card border border-studio-border">
+                  n8n / Make / API
+                </span>
+              </div>
 
-                {/* Messages Body */}
-                <div className="flex-1 p-4 space-y-3 overflow-y-auto font-sans text-xs">
-                  {/* Scenario Trigger Buttons */}
-                  <div className="space-y-1.5 mb-2">
-                    <div className="text-[10px] uppercase font-mono text-cyber-muted tracking-wider">
-                      {isEs ? 'Probar Preguntas Típicas:' : 'Test Common Questions:'}
-                    </div>
-                    {demoScenarios.map((sc, i) => (
-                      <button
-                        key={i}
-                        type="button"
-                        onClick={() => setActiveScenario(i)}
-                        className={`w-full text-left p-1.5 rounded text-[11px] border transition-colors ${
-                          activeScenario === i
-                            ? 'bg-cyber-primary/10 border-cyber-primary text-cyber-primary font-medium'
-                            : 'bg-cyber-card/60 border-cyber-border text-cyber-muted hover:text-white'
-                        }`}
-                      >
-                        {sc.q}
-                      </button>
-                    ))}
-                  </div>
-
-                  <AnimatePresence mode="wait">
-                    <motion.div
-                      key={activeScenario}
-                      initial={{ opacity: 0, y: 8 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: -8 }}
-                      transition={{ duration: 0.2 }}
-                      className="space-y-3 pt-2"
+              <div className="p-4 space-y-4">
+                <div className="flex flex-wrap gap-1.5" role="group" aria-label={isEs ? 'Escenarios de prueba' : 'Test scenarios'}>
+                  {scenarios.map((sc, idx) => (
+                    <button
+                      key={sc.label}
+                      type="button"
+                      aria-pressed={activeScenario === idx}
+                      onClick={() => setActiveScenario(idx)}
+                      className={`px-2.5 py-1.5 rounded-lg text-[11px] font-semibold border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-studio-accent ${
+                        activeScenario === idx
+                          ? 'bg-studio-accent text-white border-studio-accent'
+                          : 'bg-studio-surface text-studio-body border-studio-border hover:border-studio-borderStrong hover:text-studio-ink'
+                      }`}
                     >
-                      {/* User message */}
-                      <div className="flex justify-end">
-                        <div className="bg-cyber-primary/20 text-cyber-text rounded-2xl rounded-tr-none px-3.5 py-2 max-w-[85%] border border-cyber-primary/30">
-                          {demoScenarios[activeScenario].q}
-                          <div className="text-[9px] text-cyber-muted text-right mt-1 flex items-center justify-end gap-1">
-                            <span>10:42 AM</span>
-                            <CheckCheck size={11} className="text-cyber-primary" />
-                          </div>
-                        </div>
-                      </div>
-
-                      {/* Bot response */}
-                      <div className="flex justify-start">
-                        <div className="bg-[#1c2738] text-cyber-text rounded-2xl rounded-tl-none px-3.5 py-2 max-w-[90%] border border-cyber-border">
-                          {demoScenarios[activeScenario].a}
-                          <div className="text-[9px] text-cyber-muted mt-1">10:42 AM</div>
-                        </div>
-                      </div>
-                    </motion.div>
-                  </AnimatePresence>
+                      {sc.label}
+                    </button>
+                  ))}
                 </div>
 
-                {/* Footer mock input */}
-                <div className="p-3 bg-[#17202e] border-t border-cyber-border/70 flex items-center gap-2">
-                  <input
-                    type="text"
-                    disabled
-                    value={isEs ? 'Agente activo 24/7...' : 'Agent active 24/7...'}
-                    className="flex-1 bg-cyber-bg border border-cyber-border/60 rounded-full px-3 py-1.5 text-xs text-cyber-muted cursor-not-allowed"
-                  />
-                  <div className="w-8 h-8 rounded-full bg-cyber-emerald text-cyber-bg flex items-center justify-center">
-                    <Send size={14} />
+                <div className="rounded-xl bg-studio-bg border border-studio-border p-4 space-y-3 min-h-[220px] flex flex-col justify-between">
+                  <div className="space-y-3">
+                    <div className="flex justify-end">
+                      <div className="bg-studio-accentSoft border border-studio-accentBorder text-studio-ink rounded-2xl rounded-tr-sm px-3.5 py-2.5 text-xs max-w-[88%] leading-relaxed">
+                        <p>{current.q}</p>
+                        <div className="text-[10px] text-studio-muted mt-1 flex items-center justify-end gap-1 font-mono">
+                          <span>10:42</span>
+                          <CheckCheck size={12} className="text-studio-accent" />
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="flex justify-start">
+                      <div className="bg-studio-card border border-studio-borderStrong text-studio-ink rounded-2xl rounded-tl-sm px-3.5 py-2.5 text-xs max-w-[92%] leading-relaxed">
+                        <p>{current.a}</p>
+                        <div className="text-[10px] text-studio-muted mt-1 font-mono">10:42</div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="pt-2 border-t border-studio-border font-mono text-[10px] text-studio-muted truncate">
+                    {isEs ? 'Ruta:' : 'Trace:'} <span className="text-studio-ink font-semibold">{current.trace}</span>
                   </div>
                 </div>
               </div>

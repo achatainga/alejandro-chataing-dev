@@ -4,12 +4,18 @@
 
 @layer base {
   html {
-    color-scheme: dark;
+    color-scheme: light;
   }
+
   body {
-    background-color: #0b0f17;
-    color: #f8fafc;
+    background-color: #FAFAF9;
+    color: #111827;
     overflow-x: hidden;
+  }
+
+  :focus-visible {
+    outline: 2px solid #3730A3;
+    outline-offset: 2px;
   }
 }
 
@@ -20,16 +26,28 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: #0b0f17;
+  background: #FAFAF9;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #1e293b;
+  background: #D1D1C7;
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #06b6d4;
+  background: #3730A3;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 /* ========== @media print ========== */
@@ -47,8 +65,8 @@
   }
 
   html, body {
-    background: #ffffff !important;
-    color: #0f172a !important;
+    background: #FFFFFF !important;
+    color: #111827 !important;
     margin: 0 !important;
     padding: 0 !important;
   }
@@ -63,17 +81,17 @@
 .blog-content h1 {
   font-size: 1.5rem;
   font-weight: 700;
-  color: #ffffff;
+  color: #111827;
   margin-top: 1.5rem;
   margin-bottom: 0.75rem;
-  border-bottom: 1px solid #1e293b;
+  border-bottom: 1px solid #E5E5E0;
   padding-bottom: 0.5rem;
 }
 
 .blog-content h2 {
   font-size: 1.25rem;
   font-weight: 700;
-  color: #06b6d4;
+  color: #111827;
   margin-top: 1.5rem;
   margin-bottom: 0.5rem;
 }
@@ -81,41 +99,41 @@
 .blog-content h3 {
   font-size: 1.1rem;
   font-weight: 600;
-  color: #f8fafc;
+  color: #111827;
   margin-top: 1.25rem;
   margin-bottom: 0.5rem;
 }
 
 .blog-content p {
-  color: #cbd5e1;
+  color: #334155;
   margin-top: 0.75rem;
   margin-bottom: 0.75rem;
-  line-height: 1.7;
+  line-height: 1.75;
 }
 
 .blog-content strong {
   font-weight: 700;
-  color: #ffffff;
+  color: #111827;
 }
 
 .blog-content em {
   font-style: italic;
-  color: #e2e8f0;
+  color: #334155;
 }
 
 .blog-content code {
-  font-family: 'JetBrains Mono', 'Fira Code', monospace;
+  font-family: 'JetBrains Mono', 'Cascadia Code', ui-monospace, monospace;
   font-size: 0.85em;
-  background-color: #161f30;
-  border: 1px solid #1e293b;
-  color: #38bdf8;
+  background-color: #F4F4F2;
+  border: 1px solid #E5E5E0;
+  color: #312E81;
   padding: 0.15rem 0.35rem;
   border-radius: 0.25rem;
 }
 
 .blog-content pre {
-  background-color: #0d131f;
-  border: 1px solid #1e293b;
+  background-color: #F4F4F2;
+  border: 1px solid #E5E5E0;
   border-radius: 0.75rem;
   padding: 1rem;
   overflow-x: auto;
@@ -127,9 +145,9 @@
   background-color: transparent;
   border: none;
   padding: 0;
-  color: #e2e8f0;
+  color: #111827;
   font-size: 0.85rem;
-  line-height: 1.5;
+  line-height: 1.55;
 }
 
 .blog-content ul {
@@ -137,7 +155,7 @@
   padding-left: 1.5rem;
   margin-top: 0.75rem;
   margin-bottom: 0.75rem;
-  color: #cbd5e1;
+  color: #334155;
 }
 
 .blog-content ol {
@@ -145,39 +163,39 @@
   padding-left: 1.5rem;
   margin-top: 0.75rem;
   margin-bottom: 0.75rem;
-  color: #cbd5e1;
+  color: #334155;
 }
 
 .blog-content li {
   margin-top: 0.35rem;
   margin-bottom: 0.35rem;
-  line-height: 1.6;
+  line-height: 1.65;
 }
 
 .blog-content a {
-  color: #06b6d4;
+  color: #3730A3;
   text-decoration: underline;
   text-underline-offset: 3px;
   transition: color 0.15s ease;
 }
 
 .blog-content a:hover {
-  color: #67e8f9;
+  color: #312E81;
 }
 
 .blog-content blockquote {
-  border-left: 3px solid #8b5cf6;
-  background: rgba(139, 92, 246, 0.05);
-  padding: 0.75rem 1rem;
+  padding: 0.9rem 1.2rem;
   margin-top: 1rem;
   margin-bottom: 1rem;
-  border-radius: 0 0.5rem 0.5rem 0;
+  background: #F4F4F2;
+  border: 1px solid #E5E5E0;
+  border-radius: 0.5rem;
   font-style: italic;
-  color: #94a3b8;
+  color: #57534E;
 }
 
 .blog-content hr {
   border: none;
-  border-top: 1px solid #1e293b;
+  border-top: 1px solid #E5E5E0;
   margin: 1.5rem 0;
 }

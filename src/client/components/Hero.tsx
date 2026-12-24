@@ -121,6 +121,13 @@ export function Hero({ lang, onOpenHireModal, onOpenCVModal, onOpenAdmin }: Hero
               <span>chataing.alejandro@gmail.com</span>
             </a>
             <a
+              href="mailto:a.chataing.a@gmail.com"
+              className="inline-flex items-center gap-1.5 hover:text-cyber-primary transition-colors"
+            >
+              <Mail size={13} className="text-cyber-primary" />
+              <span>a.chataing.a@gmail.com</span>
+            </a>
+            <a
               href="https://wa.me/584241668876"
               target="_blank"
               rel="noopener noreferrer"

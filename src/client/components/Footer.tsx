@@ -27,6 +27,10 @@ export function Footer({ lang, onOpenAdmin, onOpenHireModal }: FooterProps) {
               <Mail size={12} className="text-cyber-primary" />
               <span>chataing.alejandro@gmail.com</span>
             </a>
+            <a href="mailto:a.chataing.a@gmail.com" className="inline-flex items-center gap-1 text-cyber-text hover:text-cyber-primary">
+              <Mail size={12} className="text-cyber-primary" />
+              <span>a.chataing.a@gmail.com</span>
+            </a>
             <a href="https://wa.me/584241668876" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-cyber-text hover:text-cyber-emerald">
               <Phone size={12} className="text-cyber-emerald" />
               <span>+58 424-166.88.76</span>

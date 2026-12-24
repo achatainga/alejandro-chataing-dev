@@ -73,7 +73,7 @@ export function CVModal({ isOpen, onClose, lang }: CVModalProps) {
               </span>
               <span className="flex items-center gap-1">
                 <Mail size={13} className="text-cyber-accent" />
-                {cv.email}
+                {cv.email} / a.chataing.a@gmail.com
               </span>
               <span className="flex items-center gap-1">
                 <Phone size={13} className="text-cyber-accent" />

@@ -7,17 +7,17 @@ export interface GeminiServiceConfig {
 
 const CANDIDATE_MODELS = [
   'gemini-flash-lite-latest',
-  'gemini-3.5-flash-lite',
   'gemini-3.1-flash-lite',
-  'gemini-3.5-flash',
-  'gemini-3.8-flash',
+  'gemini-3.5-flash-lite',
 ]
 
 export class GeminiService {
   private primaryModel: string
+  private apiKey: string
 
   constructor(private config: GeminiServiceConfig) {
-    this.primaryModel = config.modelName || 'gemini-flash-lite-latest'
+    this.apiKey = (config.apiKey || '').trim()
+    this.primaryModel = (config.modelName || 'gemini-flash-lite-latest').trim()
   }
 
   private buildSystemInstruction(language: 'en' | 'es'): string {
@@ -95,11 +95,15 @@ RULES:
     let lastError: Error | null = null
 
     for (const model of modelsToTry) {
+      const cleanModel = model.trim()
       try {
-        const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${this.config.apiKey}`
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(cleanModel)}:generateContent`
         const response = await fetch(url, {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+          headers: {
+            'Content-Type': 'application/json',
+            'x-goog-api-key': this.apiKey,
+          },
           body: JSON.stringify(body),
           signal: AbortSignal.timeout(8000),
         })

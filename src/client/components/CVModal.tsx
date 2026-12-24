@@ -1,6 +1,5 @@
 import { motion } from 'framer-motion'
-import { X, Printer, Mail, Phone, MapPin, Github, Linkedin } from 'lucide-react'
-import confetti from 'canvas-confetti'
+import { X, Printer, Download, Mail, Phone, MapPin, Github, Linkedin } from 'lucide-react'
 import type { Language } from '../types/client.types'
 import { cvEnglish } from '../data/cv.en'
 import { cvSpanish } from '../data/cv.es'
@@ -18,19 +17,7 @@ export function CVModal({ isOpen, onClose, lang }: CVModalProps) {
   const cv = isEs ? cvSpanish : cvEnglish
 
   const handlePrint = () => {
-    try {
-      confetti({
-        particleCount: 80,
-        spread: 70,
-        origin: { y: 0.5 },
-        colors: ['#00d4ff', '#7c3aed', '#10b981'],
-      })
-    } catch {
-      // ignore in non-browser env
-    }
-    setTimeout(() => {
-      window.print()
-    }, 350)
+    window.print()
   }
 
   return (
@@ -44,13 +31,21 @@ export function CVModal({ isOpen, onClose, lang }: CVModalProps) {
         {/* Actions bar */}
         <div className="flex items-center justify-between pb-6 mb-6 border-b border-cyber-border no-print">
           <div className="flex items-center gap-2">
+            <a
+              href="/cv/Alejandro_Chataing_CV.pdf"
+              download="Alejandro_Chataing_CV.pdf"
+              className="px-3.5 py-1.5 rounded-lg bg-cyber-primary text-cyber-bg text-xs font-bold hover:bg-cyan-300 transition-colors flex items-center gap-1.5"
+            >
+              <Download size={14} />
+              <span>{isEs ? 'Descargar PDF directo' : 'Download PDF directly'}</span>
+            </a>
             <button
               type="button"
               onClick={handlePrint}
-              className="px-3.5 py-1.5 rounded-lg bg-cyber-card border border-cyber-border text-xs font-semibold hover:border-cyber-primary transition-colors flex items-center gap-1.5"
+              className="px-3 py-1.5 rounded-lg bg-cyber-card border border-cyber-border text-xs font-semibold hover:border-cyber-primary transition-colors flex items-center gap-1.5"
             >
               <Printer size={14} className="text-cyber-primary" />
-              <span>{isEs ? 'Imprimir / Guardar PDF' : 'Print / Save PDF'}</span>
+              <span>{isEs ? 'Imprimir' : 'Print'}</span>
             </button>
           </div>
 

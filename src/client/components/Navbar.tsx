@@ -22,11 +22,11 @@ export function Navbar({ lang, onToggleLang, onOpenHireModal, onOpenCVModal, onO
   }, [])
 
   const navLinks = [
-    { href: '#services', label: lang === 'es' ? 'Servicios' : 'Services' },
-    { href: '#skills', label: lang === 'es' ? 'Skills & MCP' : 'Skills Hub' },
-    { href: '#videos', label: lang === 'es' ? 'Videos' : 'Videos' },
-    { href: '#saas', label: lang === 'es' ? 'SaaS Agente' : 'SaaS Demo' },
     { href: '#projects', label: lang === 'es' ? 'Proyectos' : 'Projects' },
+    { href: '#experience', label: lang === 'es' ? 'Experiencia' : 'Experience' },
+    { href: '#skills', label: lang === 'es' ? 'Skills & MCP' : 'Skills Hub' },
+    { href: '#services', label: lang === 'es' ? 'Servicios' : 'Services' },
+    { href: '#saas', label: lang === 'es' ? 'SaaS Demo' : 'SaaS Demo' },
     { href: '#blog', label: lang === 'es' ? 'Blog' : 'Blog' },
   ]
 
@@ -58,7 +58,7 @@ export function Navbar({ lang, onToggleLang, onOpenHireModal, onOpenCVModal, onO
         </a>
 
         {/* Desktop Navigation */}
-        <nav className="hidden md:flex items-center gap-5">
+        <nav className="hidden lg:flex items-center gap-5 whitespace-nowrap">
           {navLinks.map((link) => (
             <a
               key={link.href}
@@ -69,17 +69,17 @@ export function Navbar({ lang, onToggleLang, onOpenHireModal, onOpenCVModal, onO
             </a>
           ))}
 
-          <button
-            type="button"
-            onClick={onOpenCVModal}
+          <a
+            href="/cv/Alejandro_Chataing_CV.pdf"
+            download="Alejandro_Chataing_CV.pdf"
             className="text-xs font-medium text-cyber-accent hover:text-white transition-colors py-1 border-b border-cyber-accent/30"
           >
-            {lang === 'es' ? 'Ver CV (PDF)' : 'Resume (PDF)'}
-          </button>
+            {lang === 'es' ? 'CV (PDF)' : 'Resume (PDF)'}
+          </a>
         </nav>
 
         {/* Actions */}
-        <div className="hidden md:flex items-center gap-3">
+        <div className="hidden lg:flex items-center gap-2.5 shrink-0">
           <button
             type="button"
             onClick={onToggleLang}
@@ -113,7 +113,7 @@ export function Navbar({ lang, onToggleLang, onOpenHireModal, onOpenCVModal, onO
         </div>
 
         {/* Mobile menu button */}
-        <div className="flex md:hidden items-center gap-2">
+        <div className="flex lg:hidden items-center gap-2">
           <button
             type="button"
             onClick={onToggleLang}
@@ -139,7 +139,7 @@ export function Navbar({ lang, onToggleLang, onOpenHireModal, onOpenCVModal, onO
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            className="md:hidden bg-cyber-surface border-b border-cyber-border px-6 py-4 space-y-3"
+            className="lg:hidden bg-cyber-surface border-b border-cyber-border px-6 py-4 space-y-3"
           >
             {navLinks.map((link) => (
               <a

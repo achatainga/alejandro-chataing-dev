@@ -1,4 +1,4 @@
-import { Github, Linkedin, Package, Shield, Send } from 'lucide-react'
+import { Github, Linkedin, Package, Shield, Send, Mail, Phone, Download } from 'lucide-react'
 import type { Language } from '../types/client.types'
 
 interface FooterProps {
@@ -11,25 +11,39 @@ export function Footer({ lang, onOpenAdmin, onOpenHireModal }: FooterProps) {
   const isEs = lang === 'es'
 
   return (
-    <footer className="border-t border-cyber-border/70 bg-cyber-bg/90 py-12 relative text-cyber-muted text-xs">
+    <footer className="border-t border-cyber-border/70 bg-cyber-bg/90 pt-12 pb-20 md:pb-12 relative text-cyber-muted text-xs">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col md:flex-row items-center justify-between gap-6">
         <div>
           <div className="font-bold text-white text-sm tracking-tight mb-1">
             Alejandro Chataing Avila
           </div>
-          <p className="text-[11px] text-cyber-muted max-w-sm mb-3">
+          <p className="text-[11px] text-cyber-muted max-w-sm mb-2">
             {isEs
-              ? 'Desarrollo Full-Stack, APIs en la nube y soluciones prácticas con IA.'
-              : 'Senior Full-Stack Engineering, cloud APIs, and practical AI solutions.'}
+              ? 'Desarrollo Full-Stack, APIs, automatización y Gemini en producción · Caracas, Venezuela (100% Remoto).'
+              : 'Full-Stack Engineering, APIs, automation, and Gemini in production · Caracas, Venezuela (100% Remote).'}
           </p>
-          <button
-            type="button"
-            onClick={onOpenHireModal}
-            className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-cyber-primary hover:underline"
-          >
-            <Send size={12} />
-            <span>{isEs ? 'Iniciar consulta / contratación' : 'Request consultation / hire'}</span>
-          </button>
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[11px]">
+            <a href="mailto:chataing.alejandro@gmail.com" className="inline-flex items-center gap-1 text-cyber-text hover:text-cyber-primary">
+              <Mail size={12} className="text-cyber-primary" />
+              <span>chataing.alejandro@gmail.com</span>
+            </a>
+            <a href="https://wa.me/584241668876" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-cyber-text hover:text-cyber-emerald">
+              <Phone size={12} className="text-cyber-emerald" />
+              <span>+58 424-166.88.76</span>
+            </a>
+            <a href="/cv/Alejandro_Chataing_CV.pdf" download="Alejandro_Chataing_CV.pdf" className="inline-flex items-center gap-1 text-cyber-accent hover:underline font-semibold">
+              <Download size={12} />
+              <span>CV (PDF)</span>
+            </a>
+            <button
+              type="button"
+              onClick={onOpenHireModal}
+              className="inline-flex items-center gap-1 font-semibold text-cyber-primary hover:underline"
+            >
+              <Send size={12} />
+              <span>{isEs ? 'Consulta / Contratar' : 'Hire / Consult'}</span>
+            </button>
+          </div>
         </div>
 
         {/* Social Links */}

@@ -1,4 +1,3 @@
-import { motion } from 'framer-motion'
 import { Layers, ArrowUpRight } from 'lucide-react'
 import type { Language } from '../types/client.types'
 import { cvEnglish } from '../data/cv.en'
@@ -37,12 +36,8 @@ export function ProjectsShowcase({ lang }: ProjectsShowcaseProps) {
             const isHighlight = project.highlight
 
             return (
-              <motion.div
+              <div
                 key={project.name}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
                 className={`rounded-2xl p-7 flex flex-col justify-between transition-all duration-300 ${
                   isHighlight
                     ? 'bg-gradient-to-br from-cyber-card via-cyber-surface to-cyber-card border-2 border-cyber-primary/40 shadow-xl shadow-cyber-primary/10'
@@ -86,7 +81,7 @@ export function ProjectsShowcase({ lang }: ProjectsShowcaseProps) {
                     ))}
                   </div>
                 </div>
-              </motion.div>
+              </div>
             )
           })}
         </div>

@@ -234,11 +234,12 @@ export function AIChatWidget({ lang, visitorHash, onOpenHireModal }: AIChatWidge
           whileTap={{ scale: 0.95 }}
           type="button"
           onClick={() => setIsOpen(true)}
-          className="flex items-center gap-2.5 px-4 py-3 rounded-full bg-gradient-to-r from-cyber-primary to-cyan-400 text-cyber-bg font-bold text-xs shadow-xl shadow-cyber-primary/30"
+          aria-label={isEs ? 'Hablar con Asistente IA' : 'Chat with AI Agent'}
+          className="flex items-center gap-2.5 p-3.5 sm:px-4 sm:py-3 rounded-full bg-gradient-to-r from-cyber-primary to-cyan-400 text-cyber-bg font-bold text-xs shadow-xl shadow-cyber-primary/30"
         >
-          <Bot size={17} />
-          <span>{isEs ? 'Hablar con Asistente IA' : 'Chat with AI Agent'}</span>
-          <span className="w-2 h-2 rounded-full bg-cyber-bg animate-pulse" />
+          <Bot size={18} />
+          <span className="hidden sm:inline">{isEs ? 'Hablar con Asistente IA' : 'Chat with AI Agent'}</span>
+          <span className="hidden sm:inline-block w-2 h-2 rounded-full bg-cyber-bg animate-pulse" />
         </motion.button>
       )}
     </div>

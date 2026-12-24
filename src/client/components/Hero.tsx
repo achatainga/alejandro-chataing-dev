@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
-import { ArrowRight, DownloadCloud, FileText, Youtube, Github, Linkedin } from 'lucide-react'
-import confetti from 'canvas-confetti'
+import { ArrowRight, Download, FileText, Youtube, Github, Linkedin, Mail, Phone, MapPin } from 'lucide-react'
 import type { Language } from '../types/client.types'
 
 interface HeroProps {
@@ -24,44 +23,26 @@ export function Hero({ lang, onOpenHireModal, onOpenCVModal, onOpenAdmin }: Hero
     }
   }
 
-  const handleDownloadCV = () => {
-    try {
-      confetti({
-        particleCount: 75,
-        spread: 70,
-        origin: { y: 0.4 },
-        colors: ['#00d4ff', '#7c3aed', '#10b981'],
-      })
-    } catch {
-      // ignore
-    }
-    if (onOpenCVModal) {
-      onOpenCVModal()
-    } else {
-      window.print()
-    }
-  }
-
   const techBadges = isEs
     ? [
+        'Google Gemini & APIs',
+        'Webhooks (n8n / Make / Zapier)',
         'React 19 & TypeScript',
-        'Node.js & Cloudflare Edge',
+        'Cloudflare Workers & D1',
         'PHP 8.3 & Laravel',
-        'Bases de Datos SQL & D1',
-        'Asistentes de IA & WhatsApp',
-        'Herramientas para Código (MCP)',
+        'MCP & Agentes WhatsApp',
       ]
     : [
+        'Google Gemini & APIs',
+        'Webhooks (n8n / Make / Zapier)',
         'React 19 & TypeScript',
-        'Node.js & Cloudflare Edge',
+        'Cloudflare Workers & D1',
         'PHP 8.3 & Laravel',
-        'SQL Databases & D1',
-        'AI Agents & WhatsApp',
-        'Developer Tools (MCP)',
+        'MCP & WhatsApp Agents',
       ]
 
   return (
-    <section className="relative pt-28 pb-20 md:pt-36 md:pb-28 overflow-hidden">
+    <section className="relative pt-28 pb-24 md:pt-36 md:pb-28 overflow-hidden">
       {/* Background radial glow */}
       <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[650px] h-[380px] bg-gradient-to-tr from-cyber-primary/15 via-cyber-accent/10 to-transparent blur-[130px] pointer-events-none" />
 
@@ -107,49 +88,55 @@ export function Hero({ lang, onOpenHireModal, onOpenCVModal, onOpenAdmin }: Hero
             </motion.div>
           </div>
 
-          {/* Main Title */}
+          {/* Main Title (Personal Brand SEO) */}
           <motion.h1
-            initial={{ opacity: 0, y: 15 }}
+            initial={{ opacity: 0.9, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            className="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-white leading-[1.15] mb-5"
+            transition={{ duration: 0.4 }}
+            className="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-white leading-[1.12] mb-3"
           >
-            {isEs ? (
-              <>
-                Desarrollo Full-Stack &{' '}
-                <span className="bg-gradient-to-r from-cyber-primary via-cyan-300 to-cyber-accent bg-clip-text text-transparent">
-                  Soluciones con Inteligencia Artificial
-                </span>
-              </>
-            ) : (
-              <>
-                Senior Full-Stack Developer &{' '}
-                <span className="bg-gradient-to-r from-cyber-primary via-cyan-300 to-cyber-accent bg-clip-text text-transparent">
-                  Practical AI Solutions
-                </span>
-              </>
-            )}
+            Alejandro Chataing Avila
           </motion.h1>
 
-          {/* Subtitle */}
-          <motion.p
-            initial={{ opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="text-base sm:text-lg text-cyber-muted leading-relaxed max-w-2xl mx-auto mb-7"
-          >
+          <p className="text-lg sm:text-xl md:text-2xl font-bold bg-gradient-to-r from-cyber-primary via-cyan-300 to-cyber-accent bg-clip-text text-transparent mb-4">
             {isEs
-              ? 'Ayudo a startups y empresas a construir aplicaciones web rápidas, APIs confiables y asistentes de IA prácticos para atención y ventas. Más de 10 años creando software que funciona en el mundo real.'
-              : 'I help startups and businesses build fast web applications, scalable backends, and practical AI agents for customer support and sales. 10+ years of production experience.'}
-          </motion.p>
+              ? 'Senior Full-Stack Engineer & AI Systems Lead | Automatización, APIs & Gemini'
+              : 'Senior Full-Stack Engineer & AI Systems Lead | Automation, APIs & Gemini'}
+          </p>
+
+          {/* Subtitle */}
+          <p className="text-base sm:text-lg text-cyber-muted leading-relaxed max-w-2xl mx-auto mb-5">
+            {isEs
+              ? '10+ años construyendo aplicaciones web, APIs REST, webhooks y asistentes de IA en producción (SinVisto, Edge AI Orchestrator y mcp-code-context v7.0.1).'
+              : '10+ years building web applications, REST APIs, webhooks, and production AI agents (SinVisto, Edge AI Orchestrator, and mcp-code-context v7.0.1).'}
+          </p>
+
+          {/* Direct Contact Strip */}
+          <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs text-cyber-text mb-7">
+            <a
+              href="mailto:chataing.alejandro@gmail.com"
+              className="inline-flex items-center gap-1.5 hover:text-cyber-primary transition-colors"
+            >
+              <Mail size={13} className="text-cyber-primary" />
+              <span>chataing.alejandro@gmail.com</span>
+            </a>
+            <a
+              href="https://wa.me/584241668876"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 hover:text-cyber-emerald transition-colors"
+            >
+              <Phone size={13} className="text-cyber-emerald" />
+              <span>+58 424-166.88.76</span>
+            </a>
+            <span className="inline-flex items-center gap-1.5 text-cyber-muted">
+              <MapPin size={13} className="text-cyber-accent" />
+              <span>{isEs ? 'Caracas, Venezuela · 100% Remoto' : 'Caracas, Venezuela · 100% Remote'}</span>
+            </span>
+          </div>
 
           {/* Action CTAs */}
-          <motion.div
-            initial={{ opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.3 }}
-            className="flex flex-wrap items-center justify-center gap-3.5 mb-10"
-          >
+          <div className="flex flex-wrap items-center justify-center gap-3.5 mb-8">
             <button
               type="button"
               onClick={() => onOpenHireModal('hourly_contract')}
@@ -159,23 +146,26 @@ export function Hero({ lang, onOpenHireModal, onOpenCVModal, onOpenAdmin }: Hero
               <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
             </button>
 
-            <button
-              type="button"
-              onClick={handleDownloadCV}
+            <a
+              href="/cv/Alejandro_Chataing_CV.pdf"
+              download="Alejandro_Chataing_CV.pdf"
               className="px-5 py-3.5 rounded-xl bg-cyber-card border border-cyber-border hover:border-cyber-primary/60 text-cyber-text font-semibold text-sm transition-all flex items-center justify-center gap-2 hover:bg-cyber-surface hover:text-white"
             >
-              <FileText size={16} className="text-cyber-primary" />
-              <span>{isEs ? 'Descargar CV (PDF)' : 'Download Resume (PDF)'}</span>
-            </button>
-
-            <a
-              href="#skills"
-              className="px-5 py-3.5 rounded-xl bg-cyber-surface/60 border border-cyber-border text-cyber-muted hover:text-cyber-text font-semibold text-sm transition-all flex items-center justify-center gap-2 hover:border-cyber-border"
-            >
-              <DownloadCloud size={16} className="text-cyber-accent" />
-              <span>{isEs ? 'Skills & MCP Hub' : 'Skills & MCP Hub'}</span>
+              <Download size={16} className="text-cyber-primary" />
+              <span>{isEs ? 'Descargar CV (PDF)' : 'Download CV (PDF)'}</span>
             </a>
-          </motion.div>
+
+            {onOpenCVModal && (
+              <button
+                type="button"
+                onClick={onOpenCVModal}
+                className="px-5 py-3.5 rounded-xl bg-cyber-surface/60 border border-cyber-border text-cyber-muted hover:text-cyber-text font-semibold text-sm transition-all flex items-center justify-center gap-2 hover:border-cyber-border"
+              >
+                <FileText size={16} className="text-cyber-accent" />
+                <span>{isEs ? 'Ver CV en Pantalla' : 'Preview CV'}</span>
+              </button>
+            )}
+          </div>
 
           {/* Social icons strip */}
           <div className="flex items-center justify-center gap-4 mb-8 text-cyber-muted">
@@ -220,12 +210,12 @@ export function Hero({ lang, onOpenHireModal, onOpenCVModal, onOpenAdmin }: Hero
               <div className="text-xs text-cyber-muted">{isEs ? 'Años Programando' : 'Years Experience'}</div>
             </div>
             <div className="p-3 text-center border-r border-cyber-border/40 last:border-none">
-              <div className="font-mono text-2xl font-bold text-cyber-accent">14k+</div>
-              <div className="text-xs text-cyber-muted">{isEs ? 'Descargas en NPM' : 'NPM Downloads'}</div>
+              <div className="font-mono text-2xl font-bold text-cyber-accent">8k+</div>
+              <div className="text-xs text-cyber-muted">{isEs ? 'Descargas NPM (12m)' : 'NPM Downloads (12m)'}</div>
             </div>
             <div className="p-3 text-center border-r border-cyber-border/40 last:border-none">
-              <div className="font-mono text-2xl font-bold text-cyber-emerald">12</div>
-              <div className="text-xs text-cyber-muted">{isEs ? 'Herramientas Libres' : 'Open-Source Tools'}</div>
+              <div className="font-mono text-2xl font-bold text-cyber-emerald">13</div>
+              <div className="text-xs text-cyber-muted">{isEs ? 'Paquetes en NPM' : 'NPM Packages'}</div>
             </div>
             <div className="p-3 text-center">
               <div className="font-mono text-2xl font-bold text-white">C2</div>

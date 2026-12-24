@@ -6,6 +6,7 @@ import { SkillsMarketplace } from './components/SkillsMarketplace'
 import { VideoShowcase } from './components/VideoShowcase'
 import { SaaSDemoSection } from './components/SaaSDemoSection'
 import { ProjectsShowcase } from './components/ProjectsShowcase'
+import { ExperienceSection } from './components/ExperienceSection'
 import { InteractiveSandboxes } from './components/InteractiveSandboxes'
 import { BlogSection } from './components/BlogSection'
 import { AIChatWidget } from './components/AIChatWidget'
@@ -62,11 +63,12 @@ export function App() {
           onOpenCVModal={() => setCvModalOpen(true)}
           onOpenAdmin={() => setAdminOpen(true)}
         />
-        <ServicesCards lang={lang} onOpenHireModal={handleOpenHireModal} />
+        <ProjectsShowcase lang={lang} />
+        <ExperienceSection lang={lang} />
         <SkillsMarketplace lang={lang} />
+        <ServicesCards lang={lang} onOpenHireModal={handleOpenHireModal} />
         <VideoShowcase lang={lang} onOpenAdmin={() => setAdminOpen(true)} />
         <SaaSDemoSection lang={lang} onOpenHireModal={handleOpenHireModal} />
-        <ProjectsShowcase lang={lang} />
         <InteractiveSandboxes lang={lang} onOpenHireModal={() => handleOpenHireModal()} />
         <BlogSection lang={lang} />
       </main>

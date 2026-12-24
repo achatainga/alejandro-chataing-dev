@@ -136,7 +136,7 @@ export const translations: Record<Language, TranslationDictionary> = {
       ctaExploreSkills: 'Explore Skills Hub',
       ctaDownloadCV: 'Download Resume (PDF)',
       experienceYears: '10+ Years Production',
-      mcpDownloads: '14k+ MCP Installs',
+      mcpDownloads: '8k+ NPM Downloads (12m)',
       contextReduction: '85% Token Reduction',
     },
     services: {
@@ -246,7 +246,7 @@ export const translations: Record<Language, TranslationDictionary> = {
       ctaExploreSkills: 'Explorar Hub de Skills',
       ctaDownloadCV: 'Descargar CV (PDF)',
       experienceYears: '10+ Años en Producción',
-      mcpDownloads: '14k+ Descargas MCP',
+      mcpDownloads: '8k+ Descargas NPM (12m)',
       contextReduction: '85% Ahorro de Tokens',
     },
     services: {

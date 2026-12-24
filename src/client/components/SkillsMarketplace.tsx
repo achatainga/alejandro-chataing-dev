@@ -1,8 +1,8 @@
 import { useState } from 'react'
-import { motion } from 'framer-motion'
 import { Download, Copy, Check, ExternalLink, Sparkles } from 'lucide-react'
 import type { Language } from '../types/client.types'
 import { SKILLS_CATALOG, type SkillItem } from '../../server/services/skills.data'
+import { SKILLS_EN_MAP } from '../data/skills.en'
 
 interface SkillsMarketplaceProps {
   lang: Language
@@ -97,15 +97,15 @@ export function SkillsMarketplace({ lang }: SkillsMarketplaceProps) {
           {filteredSkills.map((skill) => {
             const isCopied = copiedId === skill.id
             const isHighlight = skill.highlight
+            const tr = !isEs ? SKILLS_EN_MAP[skill.id] : undefined
+            const dispVersion = tr?.version || skill.version
+            const dispBadge = tr?.badge || skill.badge
+            const dispSummary = tr?.summary || skill.summary
+            const dispFeatures = tr?.features || skill.features
 
             return (
-              <motion.div
+              <div
                 key={skill.id}
-                layout
-                initial={{ opacity: 0, scale: 0.95 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.95 }}
-                transition={{ duration: 0.3 }}
                 className={`rounded-2xl p-6 flex flex-col justify-between transition-all duration-300 relative ${
                   isHighlight
                     ? 'bg-gradient-to-br from-cyber-card via-cyber-surface to-cyber-card border-2 border-cyber-primary/60 shadow-xl shadow-cyber-primary/10'
@@ -116,10 +116,10 @@ export function SkillsMarketplace({ lang }: SkillsMarketplaceProps) {
                   {/* Top Bar */}
                   <div className="flex items-center justify-between gap-2 mb-3">
                     <span className="font-mono text-[11px] font-bold text-cyber-primary px-2 py-0.5 rounded bg-cyber-primary/10 border border-cyber-primary/20">
-                      {skill.version}
+                      {dispVersion}
                     </span>
                     <span className="text-[11px] font-semibold text-cyber-accent px-2 py-0.5 rounded bg-cyber-accent/10 border border-cyber-accent/20">
-                      {skill.badge}
+                      {dispBadge}
                     </span>
                   </div>
 
@@ -133,7 +133,7 @@ export function SkillsMarketplace({ lang }: SkillsMarketplaceProps) {
                         rel="noreferrer"
                         className="text-cyber-muted hover:text-cyber-primary"
                         aria-label="View on NPM"
-                        title="Ver en NPM"
+                        title="NPM"
                       >
                         <ExternalLink size={13} />
                       </a>
@@ -145,17 +145,17 @@ export function SkillsMarketplace({ lang }: SkillsMarketplaceProps) {
                         rel="noreferrer"
                         className="text-cyber-muted hover:text-cyber-accent"
                         aria-label="View on Agensi.io"
-                        title="Ver en Agensi.io"
+                        title="Agensi.io"
                       >
                         <ExternalLink size={13} />
                       </a>
                     )}
                   </h3>
-                  <p className="text-xs text-cyber-muted leading-relaxed mb-4">{skill.summary}</p>
+                  <p className="text-xs text-cyber-muted leading-relaxed mb-4">{dispSummary}</p>
 
                   {/* Feature Bullets */}
                   <div className="space-y-1.5 mb-5">
-                    {skill.features.slice(0, 3).map((feat, idx) => (
+                    {dispFeatures.slice(0, 3).map((feat, idx) => (
                       <div key={idx} className="flex items-start gap-1.5 text-[11px] text-cyber-text">
                         <span className="text-cyber-primary font-mono">•</span>
                         <span>{feat}</span>
@@ -211,11 +211,13 @@ export function SkillsMarketplace({ lang }: SkillsMarketplaceProps) {
                       </button>
                     </div>
                     <span className="font-mono text-[10px] text-cyber-muted">
-                      {skill.downloads.toLocaleString()} {isEs ? 'usos' : 'installs'}
+                      {skill.id === 'mcp-code-context'
+                        ? `${skill.downloads.toLocaleString()} ${isEs ? 'descargas NPM/12m' : 'NPM/12m'}`
+                        : isEs ? 'Open Source' : 'Open Source'}
                     </span>
                   </div>
                 </div>
-              </motion.div>
+              </div>
             )
           })}
         </div>

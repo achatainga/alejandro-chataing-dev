@@ -79,53 +79,59 @@ export const cvEnglish: CVData = {
   ],
   projects: [
     {
-      name: 'mcp-code-context Pro',
+      name: 'SinVisto — Omnichannel AI Assistant SaaS',
       description:
-        'Open-source developer tool that helps AI assistants like Cursor and Claude Code accurately navigate large repositories and perform surgical code edits, cutting AI token costs by up to 85%.',
+        'Multi-tenant production SaaS (109 TS/TSX files): Fastify 5, BullMQ, Redis Lua atomic quota guards, PostgreSQL + pgvector hybrid RAG, visual flow builder (@xyflow/react), Gemini API key pool with rotation, and AES-GCM BYOK vault across WhatsApp, Instagram, Facebook, and Telegram.',
+      tech: ['TypeScript', 'Fastify 5', 'Next.js 15', 'Gemini', 'BullMQ / Redis Lua', 'PostgreSQL + pgvector'],
+      url: 'https://sinvisto.pages.dev',
+      highlight: true,
+    },
+    {
+      name: 'mcp-code-context v7.0.1 (Open Source)',
+      description:
+        'Polyglot AST MCP server with 53 Tree-sitter WASM tools across 11 languages and zero native deps. Cuts LLM context tokens by 73%–85% in Cursor, Claude, and Copilot. 8,078 NPM downloads over 12 months.',
       tech: ['TypeScript', 'Node.js', 'Tree-sitter WASM', 'MCP Protocol', 'SQLite'],
       url: 'https://www.npmjs.com/package/mcp-code-context',
       highlight: true,
     },
     {
-      name: 'Bedrock CLI',
+      name: 'Edge AI Orchestrator',
       description:
-        'Command-line developer tool that automates cloning, Docker deployment, and environment synchronization for WordPress projects with automatic SSL and secure SSH streaming.',
-      tech: ['PHP 8.3', 'Symfony Console', 'Docker', 'SSH Streaming', 'Roots Bedrock', 'Nginx TLS'],
-      url: 'https://github.com/achatainga/bedrock-cli',
+        'Serverless Cloudflare Workers platform (114 TS files) with Hono, 3 Durable Objects, D1 SQL, Cron triggers, and multimodal Gemini Flash verification. Includes webhook detection & dispatch compatible with n8n, Make, Zapier, and Google Apps Script.',
+      tech: ['Cloudflare Workers', 'Hono', 'Durable Objects', 'D1 SQL', 'Gemini', 'Webhooks (n8n/Make)'],
       highlight: true,
     },
     {
-      name: 'Edge AI Orchestrator',
+      name: 'Bedrock CLI',
       description:
-        'Cloud platform connecting intelligent AI virtual assistants to WhatsApp and business websites to automate customer inquiries and appointment scheduling 24/7.',
-      tech: ['Cloudflare Workers', 'Hono', 'Durable Objects', 'D1 SQL', 'WhatsApp', 'Gemini'],
-      url: 'https://github.com/achatainga/edge-ai-orchestrator',
-      highlight: true,
+        'Command-line orchestration tool automating cloning, Docker deployment, Auto-SSL ingress, and SSH streaming DB migrations for Roots Bedrock WordPress projects.',
+      tech: ['PHP 8.3', 'Symfony Console', 'Docker', 'SSH Streaming', 'Roots Bedrock', 'Nginx TLS'],
+      url: 'https://github.com/achatainga/bedrock-cli',
     },
     {
       name: 'Edge AI Video Engine',
       description:
-        'Automated video generation pipeline that composes vertical short-form videos with synthesized voice narration, beat-synced music, and automated delivery to WhatsApp.',
-      tech: ['FastAPI', 'Python', 'FFmpeg', 'Edge-TTS', 'Librosa', 'Evolution API'],
+        'Node.js + FFmpeg microservice rendering vertical 9:16 videos with neural voiceover (edge-tts), kinetic subtitles, p-queue worker (<300 MB RSS), and automated WhatsApp dispatch via Evolution API.',
+      tech: ['Node.js', 'Express', 'FFmpeg', 'Zod', 'Edge-TTS', 'Evolution API'],
       url: 'https://github.com/achatainga/edge-ai-video-engine',
     },
     {
-      name: 'Settleflow',
+      name: 'SettleFlow Core',
       description:
-        'Financial settlement and inventory reconciliation engine for e-commerce with real-time WhatsApp transaction notifications and balanced ledgers.',
-      tech: ['Node.js', 'TypeScript', 'D1', 'WhatsApp API', 'Redlock'],
+        'Dual-currency (USD/VES) reconciliation and double-entry Kardex engine on Cloudflare Workers and Neon PostgreSQL 16 with bank reference deduplication, Zod schemas, and remote MCP interface.',
+      tech: ['TypeScript', 'Cloudflare Workers', 'PostgreSQL 16', 'Zod', 'MCP'],
     },
     {
       name: 'Victory Homes PWA',
       description:
-        'Dual-currency mobile web application (USD/VES) for real estate sales teams with serverless cloud database storage and instant synchronization.',
+        'Dual-currency mobile web app (USD/VES/USDT) for field real estate sales teams backed by Cloudflare Workers and D1 SQL.',
       tech: ['React PWA', 'Cloudflare Workers', 'D1 SQL', 'Tailwind CSS', 'TypeScript'],
       url: 'https://github.com/achatainga/victory-homes',
     },
     {
       name: 'dt24-home-engine & dt24-product-wizard',
       description:
-        'Production WordPress plugins powering the DeTodo24 e-commerce marketplace, featuring modern React admin interfaces and custom catalog management.',
+        'Production WordPress plugins powering catalog, vendor dashboards, and logistics across DeTodo24 (31 internal repositories) with modern React 19 admin UIs.',
       tech: ['Pure PHP 8.3', 'WordPress', 'React 19', 'REST API', 'MySQL'],
     },
   ],
